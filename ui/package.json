@@ -1,6 +1,6 @@
 {
   "name": "reseen",
-  "version": "1.8.3",
+  "version": "1.8.4",
   "description": "Find again anything you have seen on your screen. Everything stays on your computer.",
   "license": "MIT",
   "main": "main.js",

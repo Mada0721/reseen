@@ -80,7 +80,7 @@ def main():
                 else:
                     raise RuntimeError("Daemon health endpoint did not become ready")
 
-                assert health == {"status": "ok", "service": "reseen"}
+                assert health == {"status": "ok", "service": "reseen", "appearance": "light"}
                 # A new installation must be able to pair the browser extension at once.
                 assert (data / "ingest-token").is_file()
                 assert request("/api/status")[0] == 401

@@ -4,51 +4,98 @@
   <meta charset="UTF-8"/>
   <title>Reseen</title>
   <style>
-    :root { color-scheme: light dark;
-            --page: #F6F7F9; --surface: #FFFFFF; --hover: #EBEEF4; --border: #CDD2DB; --border-soft: #E2E5EB;
-            --accent: #3F5FD9; --accent-hover: #3350C0; --on-accent: #FFFFFF; --text: #1A1D23; --secondary: #4B5260;
-            --success: #1F7A4D; --warning: #8A5A00; }
-    @media (prefers-color-scheme: dark) {
-      :root { --page: #17191E; --surface: #1E2127; --hover: #353B46; --border: #454C59; --border-soft: #323740;
-              --accent: #86A0FF; --accent-hover: #9DB2FF; --on-accent: #101114; --text: #F0F1F3; --secondary: #BDC2CC;
-              --success: #8BC7A6; --warning: #E0B278; }
+    /* The colours and shapes of the application, copied from its design-system.css. A test compares them. */
+    :root {
+      color-scheme: light;
+      --bg-base: #F6F7F9; --bg-surface: #FFFFFF; --bg-surface-2: #F1F3F6; --bg-hover: #EBEEF4;
+      --bg-field: #FFFFFF; --border: #E2E5EB; --border-strong: #CDD2DB; --border-focus: #5B78E5;
+      --accent: #3F5FD9; --accent-mid: #3350C0; --accent-subtle: rgba(63, 95, 217, .09);
+      --text-primary: #1A1D23; --text-secondary: #4B5260; --text-accent: #3350C0; --text-on-accent: #FFFFFF;
+      --success: #1F7A4D; --warning: #8A5A00; --danger-solid: #C62F2F; --danger-solid-hover: #A92424;
+      --text-on-danger: #FFFFFF;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-base: #101216; --bg-surface: #16191F; --bg-surface-2: #1C2028; --bg-hover: #2A303C;
+      --bg-field: #1C2028; --border: #323740; --border-strong: #454C59; --border-focus: #7893E7;
+      --accent: #86A0FF; --accent-mid: #9DB2FF; --accent-subtle: rgba(119, 148, 239, .13);
+      --text-primary: #F0F1F3; --text-secondary: #BDC2CC; --text-accent: #AABAFF; --text-on-accent: #101114;
+      --success: #8BC7A6; --warning: #E0B278;
     }
     * { box-sizing: border-box; }
-    body { width: 320px; margin: 0; padding: 16px; background: var(--page); color: var(--text);
-           font: 13px/1.45 "Segoe UI", system-ui, sans-serif; }
-    header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-    h1 { display: flex; align-items: center; gap: 8px; font-size: 15px; margin: 0; font-weight: 600; }
-    h2 { font-size: 13px; margin: 0 0 8px; font-weight: 600; }
-    section { border-top: 1px solid var(--border-soft); padding-top: 14px; margin-top: 14px; }
-    .status { display: flex; align-items: center; gap: 6px; color: var(--secondary); font-size: 12px; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--secondary); }
+    body { width: 348px; margin: 0; background: var(--bg-base); color: var(--text-primary);
+           font: 13px/1.5 "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 11px 16px;
+             background: var(--bg-surface); border-bottom: 1px solid var(--border); }
+    h1 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -.2px; }
+    h2 { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+    p { margin: 0; }
+    main { display: grid; gap: 10px; padding: 12px; }
+    .status { display: flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 12px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-secondary); }
     .dot.ok { background: var(--success); }
     .dot.err { background: var(--warning); }
-    button, input, select { font: inherit; border-radius: 7px; min-height: 34px; }
-    button { width: 100%; padding: 6px 10px; background: var(--surface); border: 1px solid var(--border);
-             color: var(--text); cursor: pointer; }
-    button:hover { background: var(--hover); }
-    button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
-    button.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-    button:disabled { opacity: .5; cursor: default; }
-    input, select { width: 100%; padding: 6px 9px; background: var(--surface); border: 1px solid var(--border); color: var(--text); }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    label { display: block; margin-bottom: 5px; color: var(--secondary); font-size: 12px; }
-    .check { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--text); font-size: 13px; cursor: pointer; }
-    .check input { width: 16px; height: 16px; min-height: 0; margin: 0; accent-color: var(--accent); }
-    .hint { margin: 7px 0 0; color: var(--secondary); font-size: 12px; }
-    .note { min-height: 18px; margin: 8px 0 0; font-size: 12px; color: var(--accent); }
-    .row { display: flex; gap: 8px; margin-top: 10px; }
-    ul { list-style: none; padding: 0; margin: 10px 0 0; max-height: 130px; overflow-y: auto; }
-    li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 3px 0; }
-    li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    li button { width: auto; min-height: 26px; padding: 2px 8px; font-size: 12px; }
+
+    .card { padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-surface); }
+    .card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .card-icon { flex: none; width: 34px; height: 34px; padding: 8px; border-radius: 9px;
+                 background: var(--accent-subtle); color: var(--text-accent); }
+    .desc { color: var(--text-secondary); font-size: 12px; }
+    .desc + .row, .desc + details, #note { margin-top: 10px; }
+    .line { display: flex; align-items: center; gap: 14px; cursor: pointer; }
+    .line b { display: block; font-weight: 500; }
+    .line + .line { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .line > span:first-child { flex: 1; min-width: 0; }
+
+    button { display: inline-flex; align-items: center; justify-content: center; padding: 8px 16px; border: 1px solid var(--border-strong);
+             border-radius: 10px; background: var(--bg-surface); color: var(--text-primary); font: inherit; font-weight: 500;
+             cursor: pointer; transition: background .18s; }
+    button:hover { background: var(--bg-hover); }
+    button:disabled { opacity: .55; cursor: default; }
+    button.primary { width: 100%; background: var(--accent); border-color: var(--accent); color: var(--text-on-accent); font-weight: 600; }
+    button.primary:hover { background: var(--accent-mid); }
+    button.danger { background: var(--danger-solid); border-color: var(--danger-solid); color: var(--text-on-danger); }
+    button.danger:hover { background: var(--danger-solid-hover); }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .row button, li button { padding: 4px 10px; font-size: 12px; }
+    .row button { flex: 1 1 auto; }
+    input:not([type="checkbox"]) { width: 100%; margin: 12px 0 10px; padding: 8px 12px; border: 1px solid var(--border-strong);
+             border-radius: 10px; background: var(--bg-field); color: var(--text-primary); font: inherit; }
+    select { width: 100%; padding: 8px 30px 8px 12px; border: 1px solid var(--border-strong); border-radius: 10px; appearance: none;
+             background: var(--bg-field) url("data:image/svg+xml,%3Csvg width='10' height='6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='gray' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center;
+             color: var(--text-primary); font: inherit; cursor: pointer; }
+    select + .desc { margin: 8px 0 0; }
+    :focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+
+    .toggle { position: relative; flex: none; width: 36px; height: 20px; }
+    .toggle input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .toggle i { position: absolute; inset: 0; border-radius: 999px; background: var(--border-strong); pointer-events: none; transition: background .18s; }
+    .toggle i::before { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%;
+                        background: white; transition: transform .18s; }
+    .toggle input:checked + i { background: var(--accent); }
+    .toggle input:checked + i::before { transform: translateX(16px); }
+    .toggle input:focus-visible + i { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+    .line:has(input:disabled) { opacity: .55; cursor: default; }
+
+    summary { width: fit-content; color: var(--text-accent); font-size: 12px; cursor: pointer; }
+    details > :not(summary) { margin-top: 8px; }
+    #items > details, #all-items, #my-sites { margin-top: 12px; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    li { display: flex; align-items: center; gap: 6px; padding: 6px 0; border-top: 1px solid var(--border); }
+    li span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .excluded { color: var(--warning); }
-    #tiles { max-height: 200px; overflow-y: auto; margin-top: 8px; }
-    #tiles figure { margin: 0 0 10px; }
-    #tiles img { display: block; width: 100%; max-height: 130px; object-fit: contain; }
-    #tiles figcaption { margin: 5px 0; overflow-wrap: anywhere; }
+    #note { color: var(--text-accent); font-size: 12px; }
+    #note:empty, #mode-hint:empty { display: none; }
+    #refusal { margin-top: 10px; }
+    #check { padding: 0 4px 2px; }
+    #tiles { max-height: 200px; overflow-y: auto; }
+    #tiles figure { margin: 0 0 12px; }
+    #tiles img { display: block; width: 100%; max-height: 130px; border-radius: 10px; object-fit: contain; }
+    #tiles figcaption { margin: 6px 0; overflow-wrap: anywhere; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 4px; background: var(--border-strong) content-box; }
     [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
@@ -57,52 +104,73 @@
     <div class="status"><span class="dot" id="dot"></span><span id="status-text">Checking…</span></div>
   </header>
 
-  <div id="pairing" hidden>
-    <label for="api-token">Pairing key (Reseen Settings, Browser and folders)</label>
-    <input id="api-token" type="password" autocomplete="off"/>
-    <div class="row"><button class="primary" id="btn-pair">Pair the extension</button></div>
-  </div>
+  <main>
+    <section class="card" id="pairing" hidden>
+      <div class="card-head">
+        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></svg>
+        <div><h2>Pair the extension</h2><p class="desc">Copy the key from Reseen: Settings, Browser and folders.</p></div>
+      </div>
+      <input id="api-token" type="password" autocomplete="off" aria-label="Pairing key"/>
+      <button class="primary" id="btn-pair">Pair</button>
+    </section>
 
-  <div id="paired" hidden>
-    <button class="primary" id="btn-ingest">Save this page</button>
-  </div>
-  <p class="hint" id="refusal" hidden></p>
-  <p class="note" id="note" role="status"></p>
-  <section id="test-feed" hidden>
-    <button id="btn-test-feed">Check visible links and images</button>
-    <p class="hint" id="feed-result" role="status">One local check. Nothing will be saved.</p>
-    <div id="preview-tools" hidden>
-      <p class="hint">Preview uses a temporary image of this tab. Only selected cards can be saved.</p>
-      <div class="row"><button id="btn-preview">Preview visible cards</button></div>
-      <div id="tiles"></div>
-    </div>
-  </section>
+    <section class="card" id="paired" hidden>
+      <div class="card-head">
+        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>
+        <div><h2 id="page-site">This page</h2><p class="desc">Keep its text and its link.</p></div>
+      </div>
+      <button class="primary" id="btn-ingest">Save this page</button>
+      <p class="desc" id="refusal" hidden></p>
+    </section>
+    <p id="note" role="status"></p>
 
-  <section id="automatic" hidden>
-    <h2>Automatic saving</h2>
-    <label for="mode">Pages to remember</label>
-    <select id="mode">
-      <option value="off">None, only when I click</option>
-      <option value="allow">Only the sites I allow</option>
-      <option value="all">Every site, except exclusions</option>
-    </select>
-    <p class="hint" id="mode-hint"></p>
-    <div class="row" id="site-actions">
-      <button id="btn-allow">Allow</button>
-      <button id="btn-block">Exclude</button>
-    </div>
-    <ul id="sites" aria-label="Allowed and excluded sites"></ul>
-    <label class="check"><input type="checkbox" id="glimpses" aria-describedby="glimpses-hint"/>
-      Remember each item of a list with its own link</label>
-    <p class="hint" id="glimpses-hint">Articles, products, videos, posts and results visible in the active tab on allowed sites, even without clicking. Never in messages, mail, accounts, orders or forms.</p>
-    <div id="all-items" hidden>
-      <p class="hint">Today this covers YouTube and X only, as you accepted.</p>
-      <div class="row"><button id="btn-all-items">Extend to all my allowed sites</button></div>
-    </div>
-    <label class="check"><input type="checkbox" id="feed-pictures" aria-describedby="pictures-hint"/>
-      Include the visible picture of each item</label>
-    <p class="hint" id="pictures-hint">Keeps a small copy of each picture fully in view. It is read again without your cookies, from the browser’s own copy or from its image server. This never takes an image of the tab. Also turn on “Keep the pictures of social feeds” in Reseen Settings, Browser and folders.</p>
-  </section>
+    <section class="card" id="automatic" hidden>
+      <div class="card-head">
+        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+        <h2>Automatic saving</h2>
+      </div>
+      <select id="mode" aria-label="Pages to remember">
+        <option value="off">None, only when I click</option>
+        <option value="allow">Only the sites I allow</option>
+        <option value="all">Every site, except exclusions</option>
+      </select>
+      <p class="desc" id="mode-hint"></p>
+      <div class="row" id="site-actions">
+        <button id="btn-allow">Allow</button>
+        <button id="btn-block">Exclude</button>
+      </div>
+      <details id="my-sites" hidden><summary>Allowed and excluded sites</summary>
+        <ul id="sites" aria-label="Allowed and excluded sites"></ul>
+      </details>
+    </section>
+
+    <section class="card" id="items" hidden>
+      <label class="line"><span><b>Each item of a list</b><span class="desc" id="glimpses-hint">With its own link, even without clicking</span></span>
+        <span class="toggle"><input type="checkbox" id="glimpses" aria-describedby="glimpses-hint"/><i></i></span></label>
+      <label class="line"><span><b>Its picture</b><span class="desc" id="pictures-hint">A small copy, when it is fully in view</span></span>
+        <span class="toggle"><input type="checkbox" id="feed-pictures" aria-describedby="pictures-hint"/><i></i></span></label>
+      <div id="all-items" hidden>
+        <p class="desc">Today this covers YouTube and X only, as you accepted.</p>
+        <div class="row"><button id="btn-all-items">Extend to all my allowed sites</button></div>
+      </div>
+      <details><summary>Learn more</summary>
+        <p class="desc">Articles, products, videos, posts and results visible in the active tab on allowed sites, even without clicking. Never in messages, mail, accounts, orders or forms.</p>
+        <p class="desc">Keeps a small copy of each picture fully in view. It is read again without your cookies, from the browser’s own copy or from its image server. This never takes an image of the tab. Also turn on “Keep the pictures of social feeds” in Reseen Settings, Browser and folders.</p>
+      </details>
+    </section>
+
+    <section id="test-feed" hidden>
+      <details id="check"><summary>Check visible links and images</summary>
+        <p class="desc" id="feed-result" role="status">One local check. Nothing will be saved.</p>
+        <div class="row"><button id="btn-test-feed">Check this page</button></div>
+        <div id="preview-tools" hidden>
+          <p class="desc">Preview uses a temporary image of this tab. Only selected cards can be saved.</p>
+          <div class="row"><button id="btn-preview">Preview visible cards</button></div>
+          <div id="tiles"></div>
+        </div>
+      </details>
+    </section>
+  </main>
 
   <script src="i18n.js"></script>
   <script src="capture-policy.js"></script>

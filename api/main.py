@@ -15,7 +15,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, Response
 from fastapi.middleware.cors import CORSMiddleware
 import hmac
-from config import get_api_token, get_ingest_token
+from config import config, get_api_token, get_ingest_token
 from api.agent_address import AgentAddress, lifespan
 import programs
 from db import db
@@ -133,4 +133,5 @@ app.include_router(agent_data.router, prefix="/api/agent-data", tags=["agent-dat
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "service": "reseen"}
+    # The extension wears the same colours as the windows.
+    return {"status": "ok", "service": "reseen", "appearance": config.get("appearance", "light")}

@@ -98,29 +98,37 @@ test('the language file is loaded first everywhere words are shown', async () =>
     ['i18n.js', 'capture-policy.js', 'extract.js', 'glimpses.js', 'content.js']);
 });
 
-test('light by default, dark when the system is dark, always readable', () => {
-  const luminance = hex => [1, 3, 5].map(at => parseInt(hex.slice(at, at + 2), 16) / 255)
-    .map(part => (part <= 0.03928 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4))
-    .reduce((sum, part, index) => sum + part * [0.2126, 0.7152, 0.0722][index], 0);
-  const contrast = (a, b) => {
-    const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-    return (high + 0.05) / (low + 0.05);
+test('the popup wears the colours of the application, light by default', () => {
+  const colours = part => Object.fromEntries([...part.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(match => [match[1], match[2].trim()]));
+  const themes = source => {
+    const [light, dark] = source.split(':root[data-theme="dark"]');
+    return [colours(light.slice(light.indexOf(':root'))), colours(dark.slice(0, dark.indexOf('}')))];
   };
-  for (const file of ['popup.html']) {
-    const source = read(file);
-    const [light, dark] = source.split('@media (prefers-color-scheme: dark)');
-    const colours = part => Object.fromEntries([...part.matchAll(/--([\w-]+): (#[0-9A-F]{6});/g)].map(match => [match[1], match[2]]));
-    assert.equal(colours(light).surface, '#FFFFFF', file);
-    assert.equal(colours(dark).surface, '#1E2127', file);
-    assert.deepEqual(Object.keys(colours(light)), Object.keys(colours(dark)), file);
-    for (const theme of [colours(light), colours(dark)]) {
-      for (const [front, back] of [['text', 'page'], ['text', 'hover'], ['secondary', 'page'],
-        ['secondary', 'surface'], ['text', 'surface'], ['accent', 'page'], ['warning', 'page'], ['on-accent', 'accent'], ['on-accent', 'accent-hover']]) {
-        if (!theme[front] || !theme[back]) continue;
-        assert.ok(contrast(theme[front], theme[back]) >= 4.5, `${file}: ${front} on ${back}`);
-      }
-    }
-    // Every other colour goes through the palette.
-    assert.doesNotMatch(source.replace(/--[\w-]+: #[0-9A-F]{6};/g, ''), /#[0-9a-f]{3,8}\b(?=[;\s}])/i, file);
-  }
+  const application = themes(fs.readFileSync(path.join(ROOT, '../ui/src/css/design-system.css'), 'utf8'));
+  const popup = themes(html);
+  popup.forEach((theme, index) => {
+    assert.ok(Object.keys(theme).length > 15);
+    for (const [name, value] of Object.entries(theme)) assert.equal(value, application[index][name], name);
+    // A colour that changes in the dark there must change here too.
+    for (const name of Object.keys(popup[0])) assert.equal(name in theme, name in application[index], name);
+  });
+  const used = [...html.matchAll(/var\(--([\w-]+)\)/g)].map(match => match[1]);
+  for (const name of used) assert.ok(name in popup[0], name);
+  assert.doesNotMatch(html.slice(html.indexOf('* { box-sizing')), /#[0-9a-f]{6}\b/i, 'every other colour goes through the palette');
+});
+
+test('the popup follows the theme of the application and remembers it', async () => {
+  const source = read('popup.js');
+  const dress = source.slice(source.indexOf('function dress'), source.indexOf('try { dress('));
+  const theme = (choice, systemDark) => {
+    const document = { documentElement: { dataset: {} } };
+    vm.runInNewContext(`${dress}; dress(choice)`, { document, choice, matchMedia: () => ({ matches: systemDark }) });
+    return document.documentElement.dataset.theme;
+  };
+  assert.equal(theme(null, true), 'light');
+  assert.equal(theme('light', true), 'light');
+  assert.equal(theme('dark', false), 'dark');
+  assert.equal(theme('system', true), 'dark');
+  assert.equal(theme('system', false), 'light');
+  assert.match(source, /localStorage\.setItem\('appearance'/);
 });

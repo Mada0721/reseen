@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Reseen",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "minimum_chrome_version": "102",
   "description": "Saves the pages and videos you choose to your local Reseen memory.",
   "permissions": ["activeTab", "scripting", "storage"],

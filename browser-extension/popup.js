@@ -4,6 +4,13 @@ const $ = id => document.getElementById(id);
 const { t } = OmniText;
 OmniText.translatePage(document);
 
+/** Light or dark as chosen in the application, kept so that the next opening starts with the right colours. */
+function dress(appearance) {
+  const dark = appearance === 'dark' || (appearance === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+}
+try { dress(localStorage.getItem('appearance')); } catch (_) { dress(); }
+
 const HINTS = {
   off: t('Nothing is saved unless you click.'),
   allow: t('The browser only gives access to the sites in the list.'),
@@ -34,6 +41,9 @@ async function checkStatus() {
   try {
     const response = await fetch(`${API}/health`, { signal: AbortSignal.timeout(2000) });
     if (!response.ok) throw new Error();
+    const { appearance = 'light' } = await response.json();
+    dress(appearance);
+    try { localStorage.setItem('appearance', appearance); } catch (_) { /* Asked again next time. */ }
     $('dot').className = 'dot ok';
     $('status-text').textContent = t('Running');
   } catch (_) {
@@ -46,7 +56,7 @@ async function showPairing() {
   const { apiToken } = await chrome.storage.local.get('apiToken');
   $('pairing').hidden = Boolean(apiToken);
   $('paired').hidden = !apiToken;
-  $('automatic').hidden = !apiToken;
+  $('automatic').hidden = $('items').hidden = !apiToken;
 }
 
 function siteRow(domain, excluded) {
@@ -62,6 +72,7 @@ function siteRow(domain, excluded) {
     row.append(grant);
   }
   const remove = document.createElement('button');
+  remove.className = 'danger';
   remove.textContent = t('Remove');
   remove.setAttribute('aria-label', t('Remove {site}', { site: domain }));
   remove.addEventListener('click', () => {
@@ -85,16 +96,17 @@ async function render() {
   if (refusal) $('refusal').textContent = REASONS[refusal].replace('{site}', site);
   $('refusal').hidden = !refusal || named;
   $('btn-allow').textContent = !site ? t('Allow') : refusal && !named ? t('Allow {site} anyway', { site }) : t('Allow {site}', { site });
-  $('btn-allow').hidden = settings.captureMode === 'all' && !settings.blocklist.includes(site) && (!refusal || named);
-  $('btn-allow').disabled = settings.allowlist.includes(site);
+  $('btn-allow').hidden = settings.allowlist.includes(site) || settings.captureMode === 'all' && !settings.blocklist.includes(site) && (!refusal || named);
   $('btn-block').textContent = site ? t('Exclude {site}', { site }) : t('Exclude');
-  $('btn-block').disabled = settings.blocklist.includes(site);
+  $('btn-block').hidden = settings.blocklist.includes(site);
   $('glimpses').checked = settings.glimpses;
   $('glimpses').disabled = settings.captureMode === 'off';
   // Accepted when only two sites were read: the others wait for a click.
   $('all-items').hidden = !settings.glimpses || settings.allItems || settings.captureMode === 'off';
   $('feed-pictures').checked = settings.feedPictures;
   $('feed-pictures').disabled = !settings.glimpses || settings.captureMode === 'off';
+  $('my-sites').hidden = !settings.allowlist.length && !settings.blocklist.length;
+  if (settings.captureMode === 'allow' && missing.size) $('my-sites').open = true;   // A site waits for an access.
   $('sites').replaceChildren(
     ...settings.allowlist.map(domain => siteRow(domain, false)),
     ...settings.blocklist.map(domain => siteRow(domain, true)));
@@ -262,6 +274,7 @@ $('btn-pair').addEventListener('click', async () => {
   site = /^https?:/.test(tab?.url || '') ? OmniPolicy.normalizeDomain(tab.url) : null;
   $('test-feed').hidden = !site || tab.incognito || !OmniPolicy.itemPage(tab.url) ||
     !['all_sites', 'site_forbids'].includes(OmniPolicy.evaluate(tab.url, { captureMode: 'all', blocklist: settings.blocklist }).reason);
+  if (site) $('page-site').textContent = site;
   await showPairing();
   await render();
 })();
