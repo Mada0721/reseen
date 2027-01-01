@@ -119,6 +119,7 @@ class AnotherProgram(unittest.TestCase):
         self.assertTrue(handle, "its name may be asked")
         kernel.CloseHandle(handle)
 
+    @unittest.skipIf(ctypes.windll.shell32.IsUserAnAdmin(), "an administrator may read any process")
     def test_the_processes_of_the_window_are_closed_and_no_other(self):
         kernel = ctypes.WinDLL("kernel32", use_last_error=True)
 

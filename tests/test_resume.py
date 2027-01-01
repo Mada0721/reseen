@@ -1,5 +1,6 @@
 """The last session after a day away: its times, its sources, the note of the person, and what it can reopen."""
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -82,7 +83,8 @@ class Session(Memory):
         self.save(source, next="call Lea")
         self.save(source, 1, next="call Marie", state="waiting")
         read = f"import sys,json; sys.path[:0]=['daemon','.']; import resume; print('CARD'+json.dumps(resume.build_resume_card({NOW})))"
-        done = subprocess.run([sys.executable, "-c", read], capture_output=True, cwd=ROOT, timeout=60, creationflags=subprocess.CREATE_NO_WINDOW)
+        done = subprocess.run([sys.executable, "-c", read], capture_output=True, cwd=ROOT, timeout=60,
+                              env={**os.environ, "RESEEN_DATA": str(Path(db.path).parent)}, creationflags=subprocess.CREATE_NO_WINDOW)
         note = json.loads(done.stdout.decode().split("CARD")[1])["user_note"]
         self.assertEqual((note["next_step"], note["state"], note["version"], note["earlier"]), ("call Marie", "waiting", 2, False))
 

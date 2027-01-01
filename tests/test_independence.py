@@ -23,7 +23,8 @@ ROOT = Path(__file__).resolve().parents[1]
 with socket.socket() as probe:      # never the port of the installed app
     probe.bind(("127.0.0.1", 0))
     PORT = probe.getsockname()[1]
-MODELS = Path(os.environ.get("RESEEN_MODELS", ROOT / "data" / "models"))
+MODELS = Path(os.environ.get("RESEEN_MODELS") or next(     # the last is where download_embedding_model.py puts them
+    (folder for folder in (ROOT / "data" / "models", ROOT / "ui" / "assets" / "models") if folder.is_dir()), ROOT / "data" / "models"))
 OLLAMA = 11434
 OUTSIDE, HERE, LISTENS = "outside", "this computer", "listens"
 # file -> (how far, what starts it)

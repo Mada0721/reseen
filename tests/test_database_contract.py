@@ -80,7 +80,7 @@ class DatabaseContract(unittest.TestCase):
             ).lastrowid
 
     def test_embedding_status_never_downloads_or_loads_a_model(self):
-        with patch.object(embeddings_module, "_model", None), \
+        with patch.multiple(embeddings_module, _model=None, _model_name=None, _resting=False), \
              patch.object(embeddings_module, "_get_model", side_effect=AssertionError("model loaded")):
             self.assertFalse(embeddings_module.is_available())
             self.assertEqual(embeddings_module.get_model_name(), "unavailable")
