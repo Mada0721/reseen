@@ -10,6 +10,10 @@ Free and open source. No account. Your memory stays encrypted on your PC.
 
 **Windows 11 · English and French · MIT license**
 
+[![Reseen finds again a recipe and a video seen a moment before](docs/images/demo.webp)](docs/images/demo.mp4)
+
+[Watch the whole demo, with sound (58 seconds)](docs/images/demo.mp4)
+
 ![Search results for “electric bike 120 km”, each with its picture and the matching words](docs/images/search.png)
 
 ## What it does
