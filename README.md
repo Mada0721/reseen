@@ -10,9 +10,9 @@ Free and open source. No account. Your memory stays encrypted on your PC.
 
 **Windows 11 · English and French · MIT license**
 
-[![Reseen finds again a recipe and a video seen a moment before](docs/images/demo.webp)](docs/images/demo.mp4)
+[![Reseen finds again a recipe and a video seen a moment before](docs/images/demo.webp)](https://cdn.jsdelivr.net/gh/Mada0721/reseen@137e22cdbb13ec02f5999b8c564e2a6f7d0baaa6/docs/images/demo.mp4)
 
-[Watch the whole demo, with sound (58 seconds)](docs/images/demo.mp4)
+[Watch the whole demo, with sound (58 seconds)](https://cdn.jsdelivr.net/gh/Mada0721/reseen@137e22cdbb13ec02f5999b8c564e2a6f7d0baaa6/docs/images/demo.mp4)
 
 ![Search results for “electric bike 120 km”, each with its picture and the matching words](docs/images/search.png)
 
