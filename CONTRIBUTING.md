@@ -61,4 +61,4 @@ Use English for source strings, public documentation and new tests. Add French t
 
 Run `.\build.bat` after setup. It requires the text model, builds the background service and agent tools with PyInstaller and generates a Windows installer in `ui/dist/`. To check a new machine with Windows Sandbox enabled, run `.\tests\clean_install\run.ps1`. Record the Windows version, installed OCR languages, test skips and signing status with release notes. The same build produces a separate extension ZIP and SHA256SUMS.txt. Extract the ZIP before loading the extension as explained in the [README](README.md#browser-extension).
 
-Regenerate the shared logo assets with `.\.venv\Scripts\python.exe ui\assets\make_icon.py`. Keep the existing application ID, data directory and CLI names stable across upgrades.
+Edit `ui/assets/mark.svg` and regenerate the shared logo assets with `node ui/assets/make_icon.js` after installing the UI development dependencies. Keep the existing application ID, data directory and CLI names stable across upgrades.

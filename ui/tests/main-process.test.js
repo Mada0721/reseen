@@ -99,7 +99,7 @@ async function start({ data = fs.mkdtempSync(path.join(os.tmpdir(), 'omni-main-'
   app.ready();
   await settle();
   const page = name => windows.find(window => window.page === name && !window.gone);
-  const ui = { app, data, page, services, requests, dialogs, keys, relaunched, streams, menu: () => menu.map(item => item.label).filter(Boolean),
+  const ui = { app, data, page, nativeTheme: electron.nativeTheme, services, requests, dialogs, keys, relaunched, streams, menu: () => menu.map(item => item.label).filter(Boolean),
     call: (name, window, ...values) => ipc.get(name)({ sender: window.webContents, senderFrame: window.webContents.mainFrame }, ...values),
     async wait(ms = 300) { clock += ms; const due = timers.splice(0); due.forEach(run => run()); await settle(); } };
   return ui;
@@ -110,6 +110,15 @@ test('the window kept under the former name is found again, until the new one wa
   assert.equal(await used(), 'Reseen');
   assert.equal(await used('OmniMind', 'Reseen'), 'OmniMind');   // Electron already made the new folder, still empty
   assert.equal(await used('OmniMind', 'Reseen/Local State'), 'Reseen');
+});
+
+test('Windows draws the window buttons for the theme of the app, not for its own', async () => {
+  const told = async appearance => {
+    const data = fs.mkdtempSync(path.join(os.tmpdir(), 'omni-main-'));
+    if (appearance) fs.writeFileSync(path.join(data, 'config.json'), JSON.stringify({ appearance }));
+    return (await start({ data })).nativeTheme.themeSource;
+  };
+  assert.deepEqual([await told(), await told('light'), await told('dark'), await told('system')], ['light', 'light', 'dark', 'system']);
 });
 
 test('whoever starts the app sees its window, and only Windows at the sign-in starts it in silence', async () => {

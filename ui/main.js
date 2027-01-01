@@ -80,9 +80,16 @@ const appearance = () => Appearance.resolve(
   { locale: app.getLocale(), dark: nativeTheme.shouldUseDarkColors });
 const t = (text, values) => Appearance.translate(appearance().language, text, values);
 
+// Without this, a light window on a dark Windows gets white buttons that stay white under the mouse.
+function tellTheme() {
+  const source = ['dark', 'system'].includes(appearanceChoice.appearance) ? appearanceChoice.appearance : 'light';
+  if (nativeTheme.themeSource !== source) nativeTheme.themeSource = source;
+}
+
 function applyAppearance(choice = {}) {
   const { language } = appearance();
   appearanceChoice = { ...appearanceChoice, ...choice };
+  tellTheme();
   for (const window of [overlayWindow, barWindow, settingsWindow, promptWindow]) {
     if (!window || window.isDestroyed()) continue;
     if (window === overlayWindow) window.setTitleBarOverlay(titleBar(SEARCH_BAR));
@@ -1016,6 +1023,7 @@ app.whenReady().then(() => {
     }
   );
   if (process.platform === 'darwin') app.dock.hide();
+  tellTheme();
   nativeTheme.on('updated', () => applyAppearance());
   screen.on('display-metrics-changed', () => {
     for (const window of [overlayWindow, settingsWindow]) {
