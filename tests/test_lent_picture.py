@@ -38,9 +38,9 @@ class LentPicture(unittest.TestCase):
     def page(self, url=RECIPES):
         return self.add("browser", "Recipes | Bakery", url, "Northern lights iced sugar cookies")
 
-    def item(self, seen=HOME):
+    def item(self, seen=None):
         return self.add("browser", f"YouTube recommendation · {TITLE}", VIDEO, f"YouTube recommendation\n{TITLE}", metadata={
-            "exposure": "recommendation", "item_key": "youtube:12345678901", "seen_on": {"url": seen}})
+            "exposure": "recommendation", "item_key": "youtube:12345678901", **({"seen_on": {"url": seen}} if seen else {})})
 
     def lent(self, capture_id):
         return get_capture(capture_id).get("picture_id")
@@ -68,13 +68,17 @@ class LentPicture(unittest.TestCase):
         self.assertIsNone(self.lent(text))
 
     def test_an_item_shows_the_list_it_was_in_only_when_its_title_can_be_read_there(self):
-        item = self.item()
+        # As YouTube sends it: without the page that listed it.
+        item, placed = self.item(), self.item(HOME)
         self.screen(HOME, "YouTube - Google Chrome", "Top songs, piano playlist for the winter", 1)
-        self.screen(VIDEO, "Japan - YouTube - Google Chrome", TITLE, 2)
+        self.screen("https://news.example/", "News - Google Chrome", TITLE, 1)
+        self.screen("https://notyoutube.com/", "Copy - Google Chrome", TITLE, 1)
         self.screen(HOME, "YouTube - Google Chrome", TITLE, 120)
         self.assertIsNone(self.lent(item))
+        self.screen("https://www.youtube.com/results?search_query=japan", "japan - YouTube - Google Chrome", TITLE, 6)
+        self.assertIsNone(self.lent(placed))
         shown = self.screen(HOME, "YouTube - Google Chrome", "Sponsored First time ever in JAPAN I shopping, eating and ma... 2.2M views", 4)
-        self.assertEqual(self.lent(item), shown)
+        self.assertEqual([self.lent(item), self.lent(placed)], [shown, shown])
 
     def test_an_unread_address_bar_falls_back_to_the_title_for_a_page_only(self):
         text, item = self.page(), self.item()

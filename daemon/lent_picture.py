@@ -34,9 +34,11 @@ def _lender(c, row, metadata):
     item = metadata.get("exposure") in ("recommendation", "post")
     seen = metadata.get("seen_on") if item else None
     place = _address(seen.get("url") if isinstance(seen, dict) else None if item else row["url"])
+    # YouTube and X do not say which of their pages listed the item: any page of the site that shows its title will do.
+    site = _address(row["url"]).split("/")[0] if item and not seen else ""
     name = clean_title(row["window_title"])
     title = _words(name.split(" · ", 1)[-1]) if item else set()
-    if not place or (item and not title):
+    if not (place or site) or (item and not title):
         return None
     at, reach = row["timestamp"], ITEM_S if item else PAGE_S
     # "+is_private" and the index on time: a few rows are read, whatever the size of the memory.
@@ -46,7 +48,8 @@ def _lender(c, row, metadata):
         "ORDER BY abs(timestamp - ?), id", (at - reach, at + reach, at)).fetchall()
     for other in near:
         if other["url"]:
-            same = _address(other["url"]) == place
+            address = _address(other["url"])
+            same = address.split("/")[0] == site if site else address == place
         else:   # the address bar could not be read
             same = not item and len(name) >= 12 and clean_title(other["window_title"]).startswith(name)
         if same and (not item or _shows(title, other["ocr_text"])):
