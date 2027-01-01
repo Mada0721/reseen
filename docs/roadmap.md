@@ -5,7 +5,7 @@ Reseen has one job: help you find again what you saw on your computer, and reope
 ## Before the first release
 
 - [ ] Try the packaged app in Chrome and Edge, from the first start to deletion.
-- [ ] Install it on a clean Windows 11, without a network connection.
+- [ ] Install it on a clean Windows, without a network connection.
 - [ ] Sign the installer: Windows blocks it where Smart App Control is on.
 - [ ] Publish the installer with its checksums and say whether it is signed.
 

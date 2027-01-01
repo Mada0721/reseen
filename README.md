@@ -8,7 +8,7 @@ You saw it once: a video you never clicked, a sentence in a PDF, a page you clos
 
 Free and open source. No account. Your memory stays encrypted on your PC.
 
-**Windows 11 · English and French · MIT license**
+**Windows · English and French · MIT license**
 
 [![Reseen finds again a recipe and a video seen a moment before](docs/images/demo.webp)](https://cdn.jsdelivr.net/gh/Mada0721/reseen@137e22cdbb13ec02f5999b8c564e2a6f7d0baaa6/docs/images/demo.mp4)
 
@@ -33,7 +33,7 @@ It can also share what you choose with any AI agent that runs on your computer. 
 
 ## Install
 
-1. Download `Reseen-Setup` from the [latest release](../../releases/latest) and open it. You need Windows 11. Nothing else has to be installed, and it works without a network connection.
+1. Download `Reseen-Setup` from the [latest release](../../releases/latest) and open it. Nothing else has to be installed, and it works without a network connection.
 2. The installer is not signed yet, so Windows may say that it does not know the publisher: choose **More info**, then **Run anyway**. If **Smart App Control** is on, Windows blocks the installer and offers no such choice: Reseen cannot be installed there until it is signed. The release lists the checksum of each file in `SHA256SUMS.txt`.
 3. To find the exact link of what you saw on a page, add the browser extension from the same release: unzip it, open `chrome://extensions` or `edge://extensions`, turn on **Developer mode**, choose **Load unpacked** and select the folder.
 
@@ -41,7 +41,7 @@ Reseen then lives near the clock.
 
 ### From this repository
 
-You need Windows 11, [Python](https://www.python.org/downloads/) 3.11 or 3.12 and [Node.js](https://nodejs.org/) 22.12 or newer. In PowerShell, from this folder:
+You need [Python](https://www.python.org/downloads/) 3.11 or 3.12 and [Node.js](https://nodejs.org/) 22.12 or newer. In PowerShell, from this folder:
 
 ```powershell
 .\install.bat
@@ -89,7 +89,7 @@ An AI that runs online sends what it reads to its provider, and ending its acces
 - Searching by meaning, without any word of the page, works in English and poorly in French. Searching by words works in both.
 - Some sites give the extension nothing: pages behind a consent wall, or with a password field.
 - Light use costs about 4% of the processor on the computer where it was measured. Battery life has not been measured.
-- Tested on Windows 11 only, on few computers. The installer is not signed, and Windows blocks it where Smart App Control is on.
+- Tested on few computers, all with Windows 11: Windows 10 was not tried. The installer is not signed, and Windows blocks it where Smart App Control is on.
 
 [All the measurements, including the bad ones](docs/measurements.md).
 

@@ -59,7 +59,7 @@ When an agent runs the command, the question names the agent, not the shell. Whe
 
 ## What was really tried
 
-On Windows 11, 31 December 2026, with the service run from its source. Each client asked the same question with the same key, limited to one project, and got exactly the items the app shows for that key. `python tests/measure/clients.py` does it again on your computer.
+On 31 December 2026, with the service run from its source. Each client asked the same question with the same key, limited to one project, and got exactly the items the app shows for that key. `python tests/measure/clients.py` does it again on your computer.
 
 | Client | MCP by program | MCP by address | Web request | Command |
 |---|---|---|---|---|

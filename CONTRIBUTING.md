@@ -8,7 +8,7 @@ Every change must keep Reseen independent: no account, usage tracking, hosted se
 
 ## Set up Windows
 
-Use Python 3.11 or 3.12 and Node.js 22.12 or newer on Windows 11. Run `.\install.bat` in the repository root. It creates a virtual environment and installs the pinned Python dependencies, the text model and the Electron application. To check an installation, run `.\.venv\Scripts\python.exe daemon\check_deps.py`.
+Use Python 3.11 or 3.12 and Node.js 22.12 or newer on Windows. Run `.\install.bat` in the repository root. It creates a virtual environment and installs the pinned Python dependencies, the text model and the Electron application. To check an installation, run `.\.venv\Scripts\python.exe daemon\check_deps.py`.
 
 ## Try it on an invented day
 
