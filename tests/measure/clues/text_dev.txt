@@ -1,0 +1,41 @@
+# language|site|title|saved text|words remembered|a wrong word|same meaning, other words|the other language
+en|youtube|Why old bridges sing in the wind|An engineer explains vortex shedding and the harmonic dampers fitted to a suspension bridge after residents complained about humming at night|bridge humming dampers|railway|noise made by a crossing when it is gusty|le bruit d'un pont suspendu dans le vent
+en|reddit|My sourdough collapsed again, what am I doing wrong|The crumb is gummy and the loaf spreads sideways. I use 78 percent hydration and proof overnight in the fridge|sourdough gummy hydration|pizza|bread that does not rise properly|mon pain au levain qui s'affaisse
+en|x|Mara Okafor on battery recycling|Ninety five percent of the lithium in a used car pack can be recovered with a water based process, new pilot plant opens in Leeds|lithium recovered Leeds|solar|reusing metal from electric vehicle cells|recyclage des batteries de voiture
+en|github|tidepool: a tiny job queue for SQLite|Persistent background jobs with retries, exponential backoff and a dead letter table. No Redis needed|tidepool retries backoff|kafka|run tasks later without an extra server|file d'attente de tâches pour sqlite
+en|wikipedia|Antikythera mechanism|Ancient Greek hand powered orrery used to predict astronomical positions and eclipses, found in a shipwreck in 1901|antikythera eclipses shipwreck|roman|very old geared device for the sky|machine grecque antique pour prévoir les éclipses
+en|news|City council approves car free school streets|Drop-off traffic will be banned for thirty minutes each morning around twelve primary schools from September|council school streets|hospital|no vehicles near classrooms at the start of the day|rues sans voitures devant les écoles
+en|docs|Quarterly hiring plan draft|Two backend engineers in Lisbon, one designer, freeze on contractors until the audit is finished|hiring lisbon contractors|berlin|recruitment budget for the next months|plan de recrutement du trimestre
+en|shop|Trailwind 40 litre hiking backpack|Waterproof roll top, ventilated back panel, hip belt pockets, weighs 980 grams, moss green|backpack roll top moss|tent|bag for walking in the mountains|sac à dos de randonnée vert
+en|youtube|Learn the banjo roll in ten minutes|Forward roll, backward roll and the alternating thumb pattern, played slowly with a metronome at 60|banjo thumb metronome|violin|beginner lesson for a plucked instrument|cours de banjo pour débutant
+en|mail|Your train to Ghent has been rebooked|Coach 7 seat 42, departure 14:12 from platform 9. The dining car is closed|train ghent platform|flight|changed rail ticket to belgium|billet de train modifié pour gand
+en|news|Beavers return to a Scottish valley after 400 years|Rangers released a family of five beavers. Flood peaks downstream already dropped by a third|beavers flood rangers|otters|animals building dams reintroduced in the wild|le retour des castors en écosse
+en|docs|Kitchen renovation quote comparison|Oak worktop, induction hob, moving the sink under the window. Second quote is 1,900 cheaper but excludes plumbing|quote oak worktop plumbing|bathroom|price for redoing the room where we cook|devis pour refaire la cuisine
+fr|youtube|Pourquoi les flamants dorment sur une patte|Une biologiste montre que la posture ne demande presque aucun effort musculaire et limite la perte de chaleur|flamants patte chaleur|pélicans|le repos des oiseaux roses|why flamingos sleep on one leg
+fr|reddit|Mon chat ouvre les portes la nuit|Il saute sur la poignée. J'ai essayé le ruban adhésif, le vinaigre et une clenche verticale|chat poignée vinaigre|chien|animal qui réveille tout le monde en entrant dans la chambre|cat opening doors at night
+fr|x|Inès Valmont sur le prix du café|La sécheresse au Minas Gerais a fait doubler le cours de l'arabica en dix huit mois, les torréfacteurs réduisent les paquets|sécheresse arabica torréfacteurs|cacao|pourquoi notre boisson du matin coûte plus cher|coffee price rising after a drought
+fr|github|moulinette : nettoyer des tableaux CSV|Détecte les séparateurs, corrige les accents cassés et fusionne les doublons en une seule commande|moulinette accents doublons|images|outil pour réparer des données mal encodées|tool to clean csv files
+fr|wikipedia|Phare de Cordouan|Le plus ancien phare de France encore en activité, bâti en mer à l'embouchure de la Gironde, chapelle et lentille de Fresnel|cordouan gironde chapelle|bretagne|tour qui guide les bateaux|oldest lighthouse in france
+fr|news|Une bibliothèque prête aussi des perceuses|À Villeurbanne les abonnés empruntent outils, machines à coudre et vidéoprojecteurs pour deux semaines|bibliothèque perceuses villeurbanne|piscine|emprunter du matériel de bricolage au lieu de l'acheter|library lending tools
+fr|docs|Compte rendu réunion toiture copropriété|Vote pour l'isolation en laine de bois, échafaudage en mars, appel de fonds en trois fois|toiture isolation échafaudage|ascenseur|travaux décidés par les voisins de l'immeuble|roof insulation meeting notes
+fr|shop|Lampe de bureau articulée Orion|Bras en aluminium, température réglable de 2700 à 6500 kelvins, pince pour plateau, couleur moutarde|lampe pince moutarde|chaise|éclairage pour travailler à une table|adjustable desk lamp
+fr|youtube|Réparer une chambre à air au bord de la route|Démonte pneu, râpe, colle et rustine, puis vérifier l'épine restée dans la gomme|chambre à air rustine épine|moteur|que faire quand un vélo crève|fixing a flat bicycle tyre
+fr|mail|Confirmation de votre rendez vous dentaire|Détartrage le 14 à 8 h 40 avec le docteur Lemoine, pensez à apporter la radio panoramique|détartrage lemoine radio|ophtalmo|visite chez quelqu'un qui soigne les dents|dentist appointment confirmation
+fr|news|Le retour des haies dans le bocage normand|Des agriculteurs replantent aubépine et noisetier pour freiner l'érosion et abriter les pollinisateurs|haies érosion noisetier|vignes|arbustes replantés autour des champs|farmers planting hedges again
+fr|docs|Idées de prénoms|Liste partagée : Maud, Anselme, Sixtine, Lazare. Éviter ceux déjà pris par les cousins|prénoms anselme sixtine|voiture|comment appeler le bébé|baby name ideas
+absent|en|how to tune a harpsichord
+absent|en|octopus intelligence documentary
+absent|en|mortgage rate calculator for first time buyers
+absent|en|knitting pattern for baby socks
+absent|en|kubernetes ingress certificate error
+absent|en|best telescope to see saturn
+absent|en|volcanic eruption in iceland photos
+absent|en|tax deadline for freelancers
+absent|fr|entretien d'un bonsaï en hiver
+absent|fr|horaires de la marée au mont saint michel
+absent|fr|réviser le permis bateau
+absent|fr|recette de tajine aux pruneaux
+absent|fr|biographie de marie curie
+absent|fr|location de skis dans les pyrénées
+absent|fr|panne de chaudière à gaz
+absent|fr|tuto pour danser le tango

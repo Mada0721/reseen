@@ -1,0 +1,90 @@
+{
+  "name": "reseen",
+  "version": "1.8.0",
+  "description": "Find again anything you have seen on your screen. Everything stays on your computer.",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder"
+  },
+  "build": {
+    "appId": "com.reseen.app",
+    "productName": "Reseen",
+    "executableName": "Reseen",
+    "files": [
+      "**/*",
+      "!node_modules/.cache",
+      "!dist{,/**/*}",
+      "!assets/models{,/**/*}",
+      "!assets/tessdata{,/**/*}",
+      "!assets/make_icon.py",
+      "!assets/installer.nsh",
+      "!tests{,/**/*}"
+    ],
+    "extraResources": [
+      {
+        "from": "../dist/reseen-daemon.exe",
+        "to":   "reseen-daemon.exe"
+      },
+      {
+        "from": "../dist/reseen-mcp.exe",
+        "to": "reseen-mcp.exe"
+      },
+      {
+        "from": "../dist/reseen-cli.exe",
+        "to": "reseen-cli.exe"
+      },
+      {
+        "from": "../LICENSE",
+        "to": "LICENSE.txt"
+      },
+      {
+        "from": "../licenses/THIRD_PARTY_MODELS.md",
+        "to": "THIRD_PARTY_MODELS.md"
+      },
+      {
+        "from": "../licenses/THIRD_PARTY_NOTICES.md",
+        "to": "THIRD_PARTY_NOTICES.md"
+      },
+      {
+        "from": "../licenses",
+        "to": "licenses"
+      },
+      {
+        "from": "assets/tessdata",
+        "to": "tessdata"
+      },
+      {
+        "from": "assets/models",
+        "to": "models",
+        "filter": ["**/*", "!**/.cache{,/**/*}", "!**/*.safetensors"]
+      }
+    ],
+    "electronLanguages": ["en-US", "fr"],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "artifactName": "${productName}-Setup-${version}.${ext}",
+      "include": "assets/installer.nsh",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Reseen"
+    }
+  },
+  "overrides": {
+    "semver@~7.7.3": "7.8.6",
+    "minimatch@^9.0.3": "11.0.31",
+    "minimatch@^10.2.5": "11.0.31",
+    "tar@^7": "8.2.3"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  }
+}

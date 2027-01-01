@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: http://127.0.0.1:47891"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reseen — Settings</title>
+  <link rel="stylesheet" href="css/design-system.css" />
+  <link rel="stylesheet" href="css/settings.css" />
+</head>
+<body>
+  <div class="window-strip"></div>
+  <svg hidden><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol><symbol id="i-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol><symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9 13v1M15 13v1"/></symbol><symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1 0-8 5 5 0 0 1 10-1 4.500 4.500 0 0 1 0 9z"/></symbol><symbol id="i-window" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></symbol><symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol><symbol id="i-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V3h6v2M9 11h6M9 15h4"/></symbol><symbol id="i-people" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3"/><path d="M3 19a6 6 0 0 1 12 0M16 6a3 3 0 0 1 0 6M18 19a6 6 0 0 0-2-4"/></symbol><symbol id="i-puzzle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h5a2 2 0 1 1 4 0h5v5a2 2 0 1 1 0 4v3H4z"/></symbol><symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6l2 2h10v11H3z"/></symbol><symbol id="i-inbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 14h5l1 2h4l1-2h5"/></symbol><symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol></svg>
+  <div id="app" class="settings-app animate-in">
+
+    <!-- ── Sidebar ── -->
+    <nav class="settings-sidebar">
+      <div class="settings-brand">
+        <img src="../assets/mark.svg" width="24" height="24" alt="" />
+        <span>Reseen</span>
+      </div>
+
+      <div class="settings-nav">
+        <button class="nav-item active" data-section="general">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"/></svg>
+          General
+        </button>
+        <button class="nav-item" data-section="capture">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v12H3zM12 17v3M8 20h8"/></svg>
+          Capture
+        </button>
+        <button class="nav-item" data-section="connectors">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>
+          Browser and folders
+        </button>
+        <button class="nav-item" data-section="privacy">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 22 12a14 14 0 0 1-3 3.6M6.5 6.5A14 14 0 0 0 2 12a11 11 0 0 0 14.8 5.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+          Privacy
+        </button>
+        <button class="nav-item" data-section="security">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>
+          Security and copies
+        </button>
+        <button class="nav-item" data-section="overview">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          What is kept
+        </button>
+        <button class="nav-item" data-section="storage">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zM4 6c0 4 16 4 16 0M4 12c0 4 16 4 16 0"/></svg>
+          Storage
+        </button>
+        <button class="nav-item" data-section="mcp">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14v10H5zM12 9V5M9 13v2M15 13v2M2 13v3M22 13v3"/></svg>
+          AI agents
+        </button>
+        <details class="settings-advanced">
+          <summary>More</summary>
+        <button class="nav-item" data-section="memory">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+          Approved memories
+        </button>
+        <button class="nav-item" data-section="agents">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8a4 4 0 1 1-3 3.9L4 19v2h4v-3h3v-3l1.5-1.5"/></svg>
+          Custom access
+        </button>
+        <button class="nav-item" data-section="shortcuts">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v11H3zM7 11h.01M11 11h.01M15 11h.01M8 15h8"/></svg>
+          Shortcuts
+        </button>
+        </details>
+        <button class="nav-item" data-section="about">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 11v5M12 8h.01"/></svg>
+          About and help
+        </button>
+      </div>
+    </nav>
+
+    <!-- ── Content ── -->
+    <main class="settings-content">
+      <div id="settings-save-status" class="settings-save-status" role="status" aria-live="polite"></div>
+
+      <!-- General -->
+      <section id="section-general" class="settings-section active">
+        <h1 class="section-title">General</h1>
+        <p class="section-lead">Language, appearance and start.</p>
+
+        <div class="settings-group">
+          <div class="setting-row">
+            <div class="setting-info"><div class="setting-name">Language</div></div>
+            <select class="select" data-key="language" aria-label="Language">
+              <option value="auto">Same as Windows</option>
+              <option value="en">English</option>
+              <option value="fr">Français</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info"><div class="setting-name">Appearance</div></div>
+            <select class="select" data-key="appearance" aria-label="Appearance">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+              <option value="system">Same as Windows</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Remember what I see on screen</div>
+              <div class="setting-desc">Off until you turn it on. Apps and sites you exclude are never captured.</div>
+            </div>
+            <label class="toggle"><input type="checkbox" data-key="capture_enabled" id="toggle-capture"/><span class="toggle-track"></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Start with Windows</div>
+              <div class="setting-desc">Open Reseen when you sign in</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="toggle-launch-startup"/><span class="toggle-track"></span></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Capture -->
+      <section id="section-capture" class="settings-section">
+        <h1 class="section-title">Capture</h1>
+        <p class="section-lead">How Reseen looks at your screen.</p>
+
+        <div class="settings-group">
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Follow what I open and scroll</div>
+              <div class="setting-desc">Keeps every part of a page you scroll through</div>
+            </div>
+            <label class="toggle"><input type="checkbox" data-key="event_capture_enabled"/><span class="toggle-track"></span></label>
+          </div>
+          <div class="setting-row setting-row-col">
+            <div class="setting-info">
+              <div class="setting-name">Capture interval</div>
+              <div class="setting-desc">Time between two captures</div>
+            </div>
+            <div class="slider-row">
+              <input type="range" data-key="capture_interval_ms" min="2000" max="60000" step="1000" class="slider"/>
+              <span class="slider-value" id="interval-value">5s</span>
+            </div>
+          </div>
+          <div class="setting-row setting-row-col">
+            <div class="setting-info">
+              <div class="setting-name">Image quality</div>
+              <div class="setting-desc">Lower takes less space; text stays readable</div>
+            </div>
+            <div class="slider-row">
+              <input type="range" data-key="image_quality" min="45" max="90" step="5" class="slider"/>
+              <span class="slider-value" id="quality-value">50%</span>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Capture every screen</div>
+              <div class="setting-desc">Not only the main one</div>
+            </div>
+            <label class="toggle"><input type="checkbox" data-key="capture_all_monitors"/><span class="toggle-track"></span></label>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Find an image by describing it</div>
+              <div class="setting-desc">For example “a blue diagram” or “a bar chart”, even with no text on screen.</div>
+              <div class="setting-desc" id="visual-status" role="status">Loading…</div>
+              <progress id="visual-progress" max="1" value="0" aria-label="Model download" hidden></progress>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="btn-visual" disabled>Install and turn on</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Memory review -->
+      <section id="section-memory" class="settings-section">
+        <h1 class="section-title">Approved memories</h1>
+        <p class="section-lead">What agents suggested to remember. Nothing is added without your agreement.</p>
+        <div class="settings-group">
+          <div class="card-head">
+            <svg class="card-icon" aria-hidden="true"><use href="#i-inbox"/></svg>
+            <div class="setting-info"><h2 class="group-label">Proposals awaiting your decision</h2></div>
+          </div>
+          <div class="card-list" id="memory-proposals">Loading…</div>
+        </div>
+
+        <div class="settings-group">
+          <div class="card-head">
+            <svg class="card-icon" aria-hidden="true"><use href="#i-bookmark"/></svg>
+            <div class="setting-info"><h2 class="group-label">Approved memories</h2></div>
+          </div>
+          <div class="card-body">
+          <input id="memory-search-query" type="search" placeholder="Search memories" aria-label="Search memories" maxlength="200">
+          <button id="memory-search-button" class="btn btn-ghost btn-sm" type="button">Search</button>
+          <details>
+            <summary>Filter by source or date</summary>
+            <input id="memory-search-source" type="number" min="1" step="1" placeholder="Capture ID" aria-label="Supporting capture ID">
+            <label>From <input id="memory-search-from" type="date" aria-label="Evidence from date"></label>
+            <label>To <input id="memory-search-to" type="date" aria-label="Evidence to date"></label>
+          </details>
+          <div id="memory-search-error" class="setting-desc"></div>
+          <div id="approved-memories">Loading…</div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="card-head">
+            <svg class="card-icon" aria-hidden="true"><use href="#i-clock"/></svg>
+            <div class="setting-info"><h2 class="group-label">Memories to revisit</h2><p class="setting-desc">Their source is old, private or changed. They may still be right.</p></div>
+          </div>
+          <div class="card-list" id="memory-review-audit">Loading…</div>
+        </div>
+
+      </section>
+
+      <section id="section-agents" class="settings-section">
+        <h1 class="section-title">Custom access</h1>
+        <p class="section-lead">Choose exactly what one agent can read.</p>
+        <div class="settings-group">
+          <div class="card-head">
+            <svg class="card-icon" aria-hidden="true"><use href="#i-key"/></svg>
+            <div class="setting-info"><h2 class="group-label">New access</h2><p class="setting-desc">Its key is shown once.</p></div>
+          </div>
+          <div class="card-body">
+            <input id="agent-name" maxlength="100" placeholder="Agent name" aria-label="Agent name" />
+            <h3 class="field-label">What it may do</h3>
+            <label class="check"><input type="checkbox" class="agent-scope" value="context.read" /> <span>Search and read captures</span></label>
+            <label class="check"><input type="checkbox" class="agent-scope" value="memory.read" /> <span>Read approved memories</span></label>
+            <label class="check"><input type="checkbox" class="agent-scope" value="memory.propose" /> <span>Propose memories for review</span></label>
+            <label class="check"><input type="checkbox" class="agent-scope" value="capture.write" /> <span>Save agent-attributed notes</span></label>
+          <label>Access lasts
+            <select class="select" id="agent-duration" aria-label="Length of access">
+              <option value="3600">1 hour</option>
+              <option value="86400">24 hours</option>
+              <option value="604800">7 days</option>
+              <option value="2592000" selected>30 days</option>
+              <option value="">Until I cut it</option>
+            </select>
+          </label>
+          <details class="agent-limits">
+            <summary>Limit accessible data</summary>
+            <label>Only activity after <input id="agent-not-before" type="date" aria-label="Earliest activity date" /></label>
+            <div class="setting-desc">Only these sources. None checked: all of them.</div>
+            <label><input type="checkbox" class="agent-source" value="screen" /> Screen</label>
+            <label><input type="checkbox" class="agent-source" value="browser" /> Browser</label>
+            <label><input type="checkbox" class="agent-source" value="file" /> Files</label>
+            <label><input type="checkbox" class="agent-source" value="agent_note" /> Agent notes</label>
+            <label>Only these capture IDs <input id="agent-source-ids" type="text" inputmode="numeric" placeholder="e.g. 12, 27" aria-label="Allowed capture IDs" /></label>
+            <div class="setting-desc">Optional. The number is shown at the top of a capture.</div>
+            <div class="setting-desc">Only these groups:</div>
+            <div id="agent-project-choices"></div>
+          </details>
+            <div class="access-try">
+              <input id="agent-preview-query" maxlength="500" placeholder="Words to try, or nothing for the full list" aria-label="Words to try as this agent" />
+              <button class="btn btn-ghost btn-sm" id="agent-preview-show">Show what this agent would receive</button>
+            </div>
+            <div id="agent-preview" role="status"></div>
+            <button class="btn btn-primary btn-sm" id="agent-create">Create the access</button>
+            <div id="agent-key-result"></div>
+          </div>
+          <details class="card-more"><summary>Learn more</summary><p class="setting-desc">You can end an access at any moment. What the agent already received stays with it.</p><p class="setting-desc">Saving notes needs a key of its own, without limits on captures or groups. Notes carry the name of the agent and follow the privacy rules.</p></details>
+        </div>
+
+        <div class="settings-group">
+          <div class="card-head">
+            <svg class="card-icon" aria-hidden="true"><use href="#i-folder"/></svg>
+            <div class="setting-info"><h2 class="group-label">Groups of captures</h2><p class="setting-desc">Gather a few captures, then give an agent only these.</p></div>
+          </div>
+          <div class="card-body">
+            <div class="tag-input-row">
+              <input id="agent-project-name" maxlength="100" placeholder="Group name" aria-label="New group name" />
+              <button class="btn btn-ghost btn-sm" id="agent-project-create">Create group</button>
+            </div>
+            <div id="agent-project-result" role="status"></div>
+            <div class="card-list" id="agent-projects"></div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="card-head">
+            <svg class="card-icon" aria-hidden="true"><use href="#i-window"/></svg>
+            <div class="setting-info"><h2 class="group-label">Programs</h2><p class="setting-desc">Reseen asks you once before a program uses a key.</p></div>
+          </div>
+          <div class="card-list" id="agent-programs"></div>
+          <details class="card-more"><summary>Learn more</summary><p class="setting-desc">A stolen key does not work in another program.</p></details>
+        </div>
+
+      </section>
+
+      <!-- Security -->
+      <section id="section-security" class="settings-section">
+        <h1 class="section-title">Security and copies</h1>
+        <p class="section-lead">Who can open your memory, and how to get it back.</p>
+        <div class="settings-group">
+          <div class="card-head">
+            <svg class="card-icon is-good" aria-hidden="true"><use href="#i-lock"/></svg>
+            <div class="setting-info"><h2 class="group-label">Your memory is encrypted</h2><p class="setting-desc">Only your Windows account opens it.</p></div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="card-head">
+            <svg class="card-icon" aria-hidden="true"><use href="#i-key"/></svg>
+            <div class="setting-info"><h2 class="group-label">Recovery key</h2><p class="setting-desc">It opens your memory if you lose your Windows account. Keep it outside this computer.</p></div><button class="btn btn-primary btn-sm" id="btn-recovery-key">Copy the recovery key</button>
+          </div>
+          <div class="memory-password"><input class="input" type="password" id="recovery-current" maxlength="500" autocomplete="off" placeholder="Current password" aria-label="Current password" hidden/></div>
+          <div class="setting-desc" id="recovery-key-status" role="status"></div>
+          <details class="card-more"><summary>Learn more</summary><p class="setting-desc">A password manager is a good place. Without this key, nobody can open the memory of a lost Windows account.</p></details>
+        </div>
+
+        <div class="settings-group backup-card">
+          <div class="setting-row" id="backup-row" hidden>
+            <svg class="card-icon" aria-hidden="true"><use href="#i-copy"/></svg>
+            <div class="setting-info">
+              <h2 class="group-label">Copy of your memory</h2>
+              <p class="setting-desc">One encrypted file, to keep on another disk. <span id="backup-opens"></span></p>
+              <label class="backup-sure" id="backup-sure-row"><input type="checkbox" id="backup-sure"/> <span>My recovery key is kept outside this computer</span></label>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="btn-backup">Save a copy</button>
+          </div>
+          <div class="setting-row" id="restore-row" hidden>
+            <svg class="card-icon" aria-hidden="true"><use href="#i-copy"/></svg>
+            <div class="setting-info">
+              <h2 class="group-label">I already have a memory</h2>
+              <p class="setting-desc">Bring it back from the copy you saved.</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="btn-restore">Choose the file</button>
+          </div>
+          <form class="memory-password" id="restore-form" hidden>
+            <input class="input" type="password" id="restore-secret" maxlength="500" autocomplete="off" placeholder="Recovery key or password of the copy" aria-label="Recovery key or password of the copy"/>
+            <button class="btn btn-primary btn-sm" id="btn-restore-go" type="submit">Bring it back</button>
+          </form>
+          <progress id="backup-progress" aria-label="Progress" hidden></progress>
+          <div class="setting-desc" id="backup-status" role="status"></div>
+          <details class="card-more"><summary>Learn more</summary><p class="setting-desc">The copy returns to an empty Reseen, for instance on a new computer.</p></details>
+        </div>
+
+        <div class="settings-group">
+          <div class="card-head">
+            <svg class="card-icon" aria-hidden="true"><use href="#i-shield"/></svg>
+            <div class="setting-info"><h2 class="group-label">Password</h2><p class="setting-desc">Optional. Reseen asks for it at each start.</p></div>
+          </div>
+          <div class="card-body">
+            <div class="memory-password">
+              <input class="input" type="password" id="password-current" maxlength="500" autocomplete="off" placeholder="Current password" aria-label="Current password" hidden/>
+              <input class="input" type="password" id="password-new" maxlength="500" autocomplete="off" placeholder="New password, 8 characters or more" aria-label="New password, 8 characters or more"/>
+              <button class="btn btn-ghost btn-sm" id="btn-password-set">Protect with a password</button>
+              <button class="btn btn-danger btn-sm" id="btn-password-remove" hidden>Remove the password</button>
+            </div>
+            <div class="setting-desc" id="password-status" role="status"></div>
+          </div>
+          <details class="card-more"><summary>Why add one?</summary><p class="setting-desc">Without a password, a program running in your Windows account can ask Windows to open your memory.</p><p class="setting-desc">If you forget it, only the recovery key opens your memory.</p></details>
+        </div>
+
+      </section>
+
+      <!-- Privacy -->
+      <section id="section-privacy" class="settings-section">
+        <h1 class="section-title">Privacy</h1>
+        <p class="section-lead">What Reseen must never keep.</p>
+        <div class="settings-group">
+          <div class="private-mode-card">
+            <div class="private-mode-status">
+              <div class="private-mode-dot" id="pm-dot"></div>
+              <div>
+                <h2 class="group-label" id="pm-label">Private mode is off</h2>
+                <div class="setting-desc" id="pm-desc">Capture follows your settings and exclusions</div>
+              </div>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="btn-toggle-private">Turn on private mode</button>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="card-head">
+            <svg class="card-icon" aria-hidden="true"><use href="#i-window"/></svg>
+            <div class="setting-info"><h2 class="group-label">Blocked apps</h2><p class="setting-desc">Their windows are never captured.</p></div>
+          </div>
+          <div class="card-body">
+            <div class="tag-list" id="blacklist-apps"></div>
+            <div class="tag-input-row">
+              <input type="text" class="input" id="new-blacklist-app" placeholder="App name (e.g. 1Password)" aria-label="Blocked apps"/>
+              <button class="btn btn-ghost btn-sm" id="btn-add-app">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="card-head">
+            <svg class="card-icon" aria-hidden="true"><use href="#i-globe"/></svg>
+            <div class="setting-info"><h2 class="group-label">Blocked sites</h2><p class="setting-desc">Pages whose address contains one of these words.</p></div>
+          </div>
+          <div class="card-body">
+            <div class="tag-list" id="blacklist-urls"></div>
+            <div class="tag-input-row">
+              <input type="text" class="input" id="new-blacklist-url" placeholder="Part of an address (e.g. banking.com)" aria-label="Blocked sites"/>
+              <button class="btn btn-ghost btn-sm" id="btn-add-url">Add</button>
+            </div>
+          </div>
+          <details class="card-more"><summary>Learn more</summary><p class="setting-desc">This works in Chrome, Edge, Firefox, Brave, Opera and Vivaldi.</p></details>
+        </div>
+
+        <div class="settings-group">
+          <div class="card-head">
+            <svg class="card-icon" aria-hidden="true"><use href="#i-text"/></svg>
+            <div class="setting-info"><h2 class="group-label">Private keywords</h2><p class="setting-desc">Captures whose title or text contains one of these phrases.</p></div>
+          </div>
+          <div class="card-body">
+            <div class="tag-list" id="privacy-keywords"></div>
+            <div class="tag-input-row">
+              <input type="text" class="input" id="new-privacy-keyword" placeholder="Project or phrase to exclude" aria-label="Private keywords"/>
+              <button class="btn btn-ghost btn-sm" id="btn-add-privacy-keyword">Add</button>
+            </div>
+          </div>
+          <details class="card-more"><summary>Try a window title</summary><p class="setting-desc">See whether a window with this title would be captured. Nothing is saved.</p>
+            <div class="tag-input-row">
+              <input type="text" class="input" id="privacy-preview-title" placeholder="Window title to test" aria-label="Window title to test"/>
+              <button class="btn btn-ghost btn-sm" id="btn-privacy-preview">Check</button>
+            </div>
+            <div class="setting-desc" id="privacy-preview-result" role="status"></div></details>
+        </div>
+
+        <div class="settings-group">
+          <div class="card-head">
+            <svg class="card-icon" aria-hidden="true"><use href="#i-clipboard"/></svg>
+            <div class="setting-info"><h2 class="group-label">Remember copied text</h2><p class="setting-desc">Off by default. The passwords, keys and card numbers it recognizes are skipped.</p></div><label class="toggle"><input type="checkbox" data-key="clipboard_enabled" aria-label="Remember copied text"/><span class="toggle-track"></span></label>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="card-head">
+            <svg class="card-icon" aria-hidden="true"><use href="#i-people"/></svg>
+            <div class="setting-info"><h2 class="group-label">Meetings</h2><p class="setting-desc">Only the text on screen is kept in these apps, never a picture.</p></div>
+          </div>
+          <div class="card-body"><div class="tag-list" id="meeting-apps"></div></div>
+          <details class="card-more"><summary>Learn more</summary><p class="setting-desc">To save nothing at all, add the app to the blocked ones.</p></details>
+        </div>
+
+      </section>
+
+      <!-- What is kept -->
+      <section id="section-overview" class="settings-section">
+        <h1 class="section-title">What is kept</h1>
+        <p class="section-lead">Everything Reseen saves, and for how long.</p>
+        <div class="settings-group" id="overview-body" role="status">Loading…</div>
+      </section>
+
+      <!-- Storage -->
+      <section id="section-storage" class="settings-section">
+        <h1 class="section-title">Storage</h1>
+        <p class="section-lead">The space your memory takes, and what leaves it.</p>
+
+        <div class="settings-group">
+          <h2 class="group-label">Space used</h2>
+          <div class="storage-visual">
+            <div class="storage-bar-track">
+              <div class="storage-bar-fill" id="storage-bar-fill"></div>
+            </div>
+            <div class="storage-labels">
+              <span class="text-secondary text-small" id="storage-used">—</span>
+              <span class="text-muted text-small" id="storage-max">—</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="setting-row setting-row-col">
+            <div class="setting-info">
+              <div class="setting-name">Maximum storage</div>
+              <div class="setting-desc">Beyond it, the oldest pictures go. Their text stays searchable.</div>
+            </div>
+            <div class="slider-row">
+              <input type="range" data-key="max_storage_gb" min="1" max="50" step="1" class="slider"/>
+              <span class="slider-value" id="storage-value">10 GB</span>
+            </div>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Delete old captures</div>
+              <div class="setting-desc">With the approved memories that rely on them.</div>
+            </div>
+            <label class="toggle"><input type="checkbox" data-key="auto_purge"/><span class="toggle-track"></span></label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Keep captures for</div>
+            </div>
+            <select class="select" data-key="retention_days">
+              <option value="7">7 days</option>
+              <option value="30">30 days</option>
+              <option value="90">90 days</option>
+              <option value="180">6 months</option>
+              <option value="365">1 year</option>
+              <option value="0">Forever</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h2 class="group-label">What is stored</h2>
+          <div class="setting-desc" id="privacy-inventory">Loading…</div>
+        </div>
+
+        <div class="settings-group is-danger">
+          <div class="danger-zone">
+            <div class="setting-info">
+              <div class="setting-name">Delete everything</div>
+              <div class="setting-desc">Captures, pictures, copied text, approved memories and groups. This cannot be undone.</div>
+            </div>
+            <button class="btn btn-danger btn-sm" id="btn-purge-all">Delete all</button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Shortcuts -->
+      <section id="section-shortcuts" class="settings-section">
+        <h1 class="section-title">Shortcuts</h1>
+        <p class="section-lead">The keys that open Reseen.</p>
+
+        <div class="settings-group">
+          <h2 class="group-label">Anywhere</h2>
+          <div class="shortcut-row"><span class="shortcut-name">Open Reseen</span>
+            <div class="shortcut-keys"><kbd class="kbd-key">Alt</kbd><span>+</span><kbd class="kbd-key">Space</kbd></div></div>
+          <p class="shortcut-taken" data-shortcut="Alt+Space" hidden>Used by another app. Click the Reseen icon near the clock instead.</p>
+          <div class="shortcut-row"><span class="shortcut-name">Open search</span>
+            <div class="shortcut-keys"><kbd class="kbd-key">Ctrl</kbd><span>+</span><kbd class="kbd-key">Shift</kbd><span>+</span><kbd class="kbd-key">Space</kbd></div></div>
+          <p class="shortcut-taken" data-shortcut="Control+Shift+Space" hidden>Used by another app. Right-click the Reseen icon near the clock instead.</p>
+        </div>
+
+        <div class="settings-group">
+          <div class="setting-row">
+            <div class="setting-info">
+              <div class="setting-name">Private mode shortcut</div>
+              <div class="setting-desc">Off by default.</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="extra-shortcuts"/><span class="toggle-track"></span></label>
+          </div>
+          <div class="shortcut-row"><span class="shortcut-name">Turn private mode on or off</span>
+            <div class="shortcut-keys"><kbd class="kbd-key">Alt</kbd><span>+</span><kbd class="kbd-key">P</kbd></div></div>
+          <p class="shortcut-taken" data-shortcut="Alt+P" hidden>Used by another app. Right-click the Reseen icon near the clock instead.</p>
+        </div>
+
+        <div class="settings-group">
+          <h2 class="group-label">In Reseen</h2>
+          <div class="shortcut-row"><span class="shortcut-name">Go back</span>
+            <div class="shortcut-keys"><kbd class="kbd-key">Esc</kbd></div></div>
+          <div class="shortcut-row"><span class="shortcut-name">Move through results</span>
+            <div class="shortcut-keys"><kbd class="kbd-key">↑</kbd><kbd class="kbd-key">↓</kbd></div></div>
+          <div class="shortcut-row"><span class="shortcut-name">Open a capture</span>
+            <div class="shortcut-keys"><kbd class="kbd-key">↵</kbd></div></div>
+          <div class="shortcut-row"><span class="shortcut-name">Switch tabs</span>
+            <div class="shortcut-keys"><kbd class="kbd-key">Alt</kbd><span>+</span><kbd class="kbd-key">1–2</kbd></div></div>
+        </div>
+      </section>
+
+      <!-- MCP -->
+      <section id="section-mcp" class="settings-section">
+        <h1 class="section-title">AI agents</h1>
+        <p class="section-lead">Let an AI search your memory. You see what it read, and you can stop it.</p>
+        <div class="settings-group">
+          <div class="card-head">
+            <svg class="card-icon" aria-hidden="true"><use href="#i-plug"/></svg>
+            <div class="setting-info"><h2 class="group-label">Connect an agent</h2><p class="setting-desc">It can search and read your memory, never change it.</p></div>
+          </div>
+          <div class="card-body">
+            <div class="agent-connect">
+              <select class="select" id="agent-choice" aria-label="Agent"></select>
+              <button class="btn btn-primary btn-sm" id="btn-connect-agent">Connect</button>
+              <button class="btn btn-ghost btn-sm" id="btn-copy-agent">Copy the configuration</button>
+            </div>
+            <div class="setting-desc" id="connect-agent-status" role="status"></div>
+            <p class="card-note"><svg aria-hidden="true"><use href="#i-cloud"/></svg><span>What an online AI reads is sent to its company.</span></p>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <div class="card-head">
+            <svg class="card-icon" aria-hidden="true"><use href="#i-bot"/></svg>
+            <div class="setting-info"><h2 class="group-label">Agents that have access</h2></div>
+          </div>
+          <div class="card-list" id="agent-grants"></div>
+        </div>
+
+        <div class="settings-group">
+          <div class="card-head">
+            <svg class="card-icon" aria-hidden="true"><use href="#i-eye"/></svg>
+            <div class="setting-info"><h2 class="group-label">What they read</h2><p class="setting-desc">The words they searched for are not kept.</p></div>
+          </div>
+          <div class="card-list" id="agent-access-log"></div>
+        </div>
+
+        <div class="settings-group">
+          <div class="card-head">
+            <svg class="card-icon" aria-hidden="true"><use href="#i-globe"/></svg>
+            <div class="setting-info"><h2 class="group-label">ChatGPT, Claude or Gemini on the web</h2><p class="setting-desc">These sites cannot reach your computer. You can paste them what they need.</p></div>
+          </div>
+          <details class="card-more"><summary>Show me how</summary><ol class="steps">
+              <li>Press Ctrl+Shift+Space.</li>
+              <li>Find what the assistant should know.</li>
+              <li>Copy it as Markdown, then paste it into the conversation.</li>
+            </ol></details>
+        </div>
+
+        <details class="settings-manual">
+          <summary>For developers: set it up by hand</summary>
+        <div class="settings-group">
+          <h2 class="group-label">Model Context Protocol</h2>
+          <div class="setting-desc" style="margin-bottom:14px;">
+              To limit what an agent can read, by date, source or group: create a key, then put it in the configuration below.
+          </div>
+            <button class="btn btn-ghost btn-sm" id="btn-open-agent-access">Create a key</button>
+        </div>
+
+        <div class="settings-group">
+          <h2 class="group-label">Configuration</h2>
+          <div class="setting-desc" style="margin-bottom:10px;">For the agent chosen above.</div>
+          <div class="code-block" id="mcp-config-block"></div>
+          <button class="btn btn-ghost btn-sm" id="btn-copy-mcp-config" style="margin-top:8px;">Copy</button>
+        </div>
+
+        <div class="settings-group">
+          <h2 class="group-label">REST API</h2>
+          <div class="setting-desc" style="margin-bottom:10px;">
+            Local address: <code class="code-inline">http://127.0.0.1:47891</code>
+          </div>
+          <div class="api-endpoints">
+            <div class="endpoint-row"><code class="method">GET</code><span>/api/status</span></div>
+            <div class="endpoint-row"><code class="method">POST</code><span>/api/search</span></div>
+            <div class="endpoint-row"><code class="method">GET</code><span>/api/captures</span></div>
+            <div class="endpoint-row"><code class="method">GET</code><span>/api/sessions</span></div>
+            <div class="endpoint-row"><code class="method">GET</code><span>/api/timeline</span></div>
+          </div>
+        </div>
+        </details>
+
+      </section>
+
+      <!-- Connectors -->
+      <section id="section-connectors" class="settings-section">
+        <h1 class="section-title">Browser and folders</h1>
+        <p class="section-lead">Two more places Reseen can remember.</p>
+        <div class="settings-group">
+          <div class="card-head">
+            <svg class="card-icon" aria-hidden="true"><use href="#i-puzzle"/></svg>
+            <div class="setting-info"><h2 class="group-label">Browser extension</h2><p class="setting-desc">Remembers the exact address and text of your pages.</p></div>
+          </div>
+          <div class="card-body">
+            <ol class="steps">
+              <li>Open the extensions page of Chrome or Edge, turn on developer mode, then load the browser-extension folder.</li>
+              <li>Copy the key and paste it into the extension.</li>
+            </ol>
+            <button class="btn btn-primary btn-sm" id="btn-copy-extension-key">Copy the key of the extension</button>
+            <div class="setting-desc" id="extension-key-status" role="status"></div>
+          </div>
+            <div class="setting-row">
+              <div class="setting-info">
+                <div class="setting-name">Keep the pictures of social feeds</div>
+                <div class="setting-desc" id="feed-images-help">Also turn on visible images in the extension.</div>
+              </div>
+              <label class="toggle"><input type="checkbox" data-key="feed_pictures_enabled" aria-label="Keep the pictures of social feeds" aria-describedby="feed-images-help"/><span class="toggle-track"></span></label>
+            </div>
+          <details class="card-more"><summary>Learn more</summary><p class="setting-desc">The key can add pages, never read your memory.</p><p class="setting-desc">Without the extension, Reseen still remembers what your screen shows.</p></details>
+        </div>
+
+        <div class="settings-group">
+          <div class="card-head">
+            <svg class="card-icon" aria-hidden="true"><use href="#i-folder"/></svg>
+            <div class="setting-info"><h2 class="group-label">Remember my documents</h2><p class="setting-desc">Only the files of the folders you choose.</p></div><label class="toggle"><input type="checkbox" data-key="connector_file_enabled" aria-label="Remember my documents" id="toggle-file-connector"/><span class="toggle-track"></span></label>
+          </div>
+          <div class="card-body">
+            <div class="tag-list" id="file-folders"></div>
+            <button class="btn btn-ghost btn-sm" id="btn-add-folder">Add a folder…</button>
+            <div class="setting-desc" id="file-connector-status" role="status"></div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- About -->
+      <section id="section-about" class="settings-section">
+        <h1 class="section-title">About and help</h1>
+
+        <div class="about-hero">
+          <img src="../assets/mark.svg" width="44" height="44" alt="" />
+          <div>
+            <div class="about-name">Reseen</div>
+            <div class="about-tagline text-muted">A private memory for your computer</div>
+            <div class="about-tagline text-muted">Free software, MIT licence</div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h2 class="group-label">Statistics</h2>
+          <div class="about-stats" id="about-stats">
+            <div class="about-stat"><span class="text-muted">Total captures</span><span id="stat-total">—</span></div>
+            <div class="about-stat"><span class="text-muted">Captured today</span><span id="stat-today">—</span></div>
+            <div class="about-stat"><span class="text-muted">Storage used</span><span id="stat-storage">—</span></div>
+            <div class="about-stat"><span class="text-muted">Search by meaning</span><span id="stat-embed">—</span></div>
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h2 class="group-label">If something is not working</h2>
+          <div id="connector-status-list" class="setting-desc">Loading…</div>
+          <div style="margin-top:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-ghost btn-sm" id="btn-restart-daemon">Restart Reseen’s service</button>
+            <button class="btn btn-ghost btn-sm" id="btn-view-logs">Open the log</button>
+            <span id="restart-daemon-status" class="setting-desc" style="font-size:11px;"></span>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script src="js/locales/fr.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/settings-app.js"></script>
+  <script src="js/memory-review.js"></script>
+  <script src="js/exports.js"></script>
+  <script src="js/agent-grants.js"></script>
+  <script src="js/settings-extra.js"></script>
+  <script src="js/settings-visual.js"></script>
+  <script src="js/settings-overview.js"></script>
+  <script src="js/settings-backup.js"></script>
+</body>
+</html>

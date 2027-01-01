@@ -1,0 +1,13 @@
+/* The small window that asks what only the person can decide. */
+html, body { height: 100%; margin: 0; background: var(--bg-surface); overflow: hidden; }
+.prompt { box-sizing: border-box; height: 100%; padding: 26px 28px 22px; -webkit-app-region: drag; }
+.prompt form, .prompt section { display: flex; flex-direction: column; gap: 12px; height: 100%; }
+.prompt [hidden] { display: none; }
+.prompt h1 { font-size: 18px; font-weight: 600; margin: 0; }
+.prompt p { font-size: 14px; line-height: 1.5; margin: 0; }
+.prompt code { font-size: 12px; padding: 8px 10px; border-radius: 8px; max-height: 54px; overflow: auto; overflow-wrap: anywhere;
+  border: 1px solid var(--border); }
+.prompt input { font: inherit; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: transparent; color: inherit; }
+.prompt-error { color: var(--danger); }
+.prompt-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: auto; }
+.prompt button, .prompt input, .prompt code { -webkit-app-region: no-drag; }

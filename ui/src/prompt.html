@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'"/>
+  <title>Reseen</title>
+  <link rel="stylesheet" href="css/design-system.css"/>
+  <link rel="stylesheet" href="css/prompt.css"/>
+</head>
+<body>
+<main class="prompt">
+  <form id="password" hidden>
+    <h1>Your memory is protected</h1>
+    <p>Enter your password to open it. Nothing is captured until then.</p>
+    <input id="password-input" type="password" maxlength="500" autocomplete="off" aria-label="Password"/>
+    <p class="prompt-error" id="password-error" role="alert" hidden>Wrong password. If you forgot it, use your recovery key.</p>
+    <div class="prompt-actions">
+      <button class="btn btn-ghost" id="password-quit" type="button">Quit</button>
+      <button class="btn btn-primary" type="submit">Open</button>
+    </div>
+  </form>
+  <section id="program" hidden>
+    <h1 id="program-title"></h1>
+    <p id="program-text"></p>
+    <code id="program-path"></code>
+    <p>If you did not just start this, refuse.</p>
+    <div class="prompt-actions">
+      <button class="btn btn-primary" id="program-refuse" type="button">Refuse</button>
+      <button class="btn btn-ghost" id="program-allow" type="button" disabled>Allow</button>
+    </div>
+  </section>
+</main>
+<script src="js/locales/fr.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/prompt.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+/* Film of the day: a still layout, moved only by transform, opacity and canvas. */
+.film { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 10px 16px 8px; }
+.film-controls { display: flex; align-items: center; gap: 14px; flex: none; }
+.timeline-date-nav { display: flex; align-items: center; gap: 6px; min-width: 0; }
+#tl-date-label { min-width: 88px; text-align: center; white-space: nowrap; font-weight: 600; font-size: 13px; }
+.timeline-zoom { display: flex; gap: 4px; margin-left: auto; }
+
+.film-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; contain: strict;
+  background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px; }
+.film-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.film-full { position: absolute; inset: 0 0 46px; width: 100%; height: calc(100% - 46px); object-fit: contain;
+  opacity: 0; will-change: opacity; }
+.film-full.visible { opacity: 1; transition: opacity 120ms linear; }
+.film-open { position: absolute; right: 9px; bottom: 9px; min-height: 28px; }
+.film-empty { position: absolute; inset: 0; display: none; place-items: center; margin: 0; color: var(--text-secondary); }
+.film.is-empty .film-empty { display: grid; }
+.film.is-empty :is(.film-stage canvas, .film-open, .film-playhead, .film-full, .film-chapters) { visibility: hidden; }
+
+.film-track { position: relative; flex: none; height: 60px; cursor: ew-resize; touch-action: none; border-radius: 6px;
+  contain: layout style; }
+.film-track:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 4px; }
+.film-track canvas { display: block; width: 100%; height: 100%; border-radius: 6px 6px 0 0; }
+.film-playhead { position: absolute; top: -5px; left: -1px; width: 2px; height: 52px; background: var(--text-primary);
+  border-radius: 2px; pointer-events: none; will-change: transform; }
+.film-playhead::before { content: ''; position: absolute; top: -3px; left: -4px; width: 10px; height: 10px;
+  border-radius: 50%; background: var(--text-primary); }
+
+.film-chapters { position: relative; flex: none; display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 8px;
+  scrollbar-width: thin; scrollbar-color: var(--bg-hover) transparent; }
+.film-chapter { flex: none; display: flex; flex-direction: column; gap: 1px; width: 148px; padding: 8px 10px;
+  overflow: hidden; text-align: left;
+  font: 12px/1.4 var(--font-sans); color: var(--text-secondary); background: var(--bg-surface);
+  border: 1px solid var(--border); border-left: 3px solid var(--tint); border-radius: 7px; cursor: pointer; }
+.film-chapter > * { max-width: 100%; }
+.film-chapter:hover { background: var(--bg-surface-3); }
+.film-chapter.current { background: var(--accent-subtle); border-color: var(--accent-border); border-left-color: var(--tint); }
+.film-chapter:focus-visible { outline: 2px solid var(--border-focus); outline-offset: -2px; }
+.film-chapter strong { color: var(--text-primary); font-weight: 600; }
+.film-chapter-time { font-variant-numeric: tabular-nums; font-size: 11px; }
+.film-chapter-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-height: 17px; }
+
+/* Large text: the picture keeps a useful size and the film scrolls. */
+@media (max-width: 560px), (max-height: 420px) {
+  .film { overflow-y: auto; }
+  .film-controls { flex-wrap: wrap; }
+  .film-stage { flex: 1 0 200px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-full.visible { transition: none; }
+}
+
+/* Search by context */
+.recall-context { flex: none; padding: 11px 20px; border-bottom: 1px solid var(--border); }
+.recall-context[hidden] { display: none; }
+.recall-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); }
+.recall-chip { display: inline-flex; align-items: center; gap: 2px; min-height: 26px; padding: 0 3px 0 10px; border-radius: 7px;
+  color: var(--accent-light); background: var(--accent-subtle); border: 1px solid var(--accent-border); }
+.recall-chip button { display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 5px;
+  background: none; color: inherit; font-size: 14px; line-height: 1; cursor: pointer; }
+.recall-chip button:hover { background: var(--accent-border); }
+.recall-words { margin-left: auto; padding: 4px 8px; border: 0; background: none; font: inherit; color: var(--text-secondary);
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.recall-words:hover { color: var(--text-primary); }
+:is(.recall-chip button, .recall-words):focus-visible { outline: 2px solid var(--border-focus); }
+.recall-message { margin: 7px 0 0; font-size: 12px; color: var(--warning); }
+.result-reason { font-size: 12px; line-height: 1.4; color: var(--text-accent); }

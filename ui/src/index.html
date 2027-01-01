@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: http://127.0.0.1:47891"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reseen</title>
+  <link rel="stylesheet" href="css/design-system.css" />
+  <link rel="stylesheet" href="css/overlay.css" />
+  <link rel="stylesheet" href="css/memory-home.css" />
+  <link rel="stylesheet" href="css/scrubber.css" />
+</head>
+<body>
+  <div id="app" class="app-wrapper animate-in">
+
+    <!-- ── Header ──────────────────────────────────────────── -->
+    <header class="overlay-header">
+      <div class="header-left">
+        <div class="logo-mark">
+          <img src="../assets/mark.svg" width="22" height="22" alt="" />
+        </div>
+        <span class="logo-text">Reseen</span>
+      </div>
+
+      <div class="header-center" id="view-tabs">
+        <button class="tab-btn active" data-view="search" aria-pressed="true" aria-keyshortcuts="Alt+1 Control+K">Search</button>
+        <button class="tab-btn" data-view="timeline" aria-pressed="false" aria-keyshortcuts="Alt+2">Timeline</button>
+      </div>
+
+      <div class="header-right">
+        <div id="privacy-indicator" class="privacy-dot paused" role="img" title="Connecting to your memory…" aria-label="Connecting to your memory…"></div>
+
+        <button class="btn-icon" id="btn-settings" title="Settings">
+          <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ── Views ───────────────────────────────────────────── -->
+    <main id="workspace" class="overlay-main">
+
+      <!-- ── Search View ────────────────────────────────────── -->
+      <div id="view-search" class="view active">
+        <div class="search-container">
+          <div class="search-bar-wrapper">
+            <svg aria-hidden="true" class="search-icon" width="17" height="17" viewBox="0 0 18 18" fill="none">
+              <circle cx="7.5" cy="7.5" r="5.5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M12 12l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <input type="text" id="search-input" aria-label="Search" class="search-input" role="combobox"
+                   aria-controls="results-grid" aria-expanded="false" aria-autocomplete="list"
+                   placeholder="Describe what you remember…"
+                   autocomplete="off" spellcheck="false"/>
+            <input id="image-file" type="file" accept="image/png,image/jpeg,image/webp" hidden/>
+            <button class="filters-toggle" id="btn-image" title="Choose an image or paste a screenshot">Image</button>
+            <button class="filters-toggle" id="btn-filters" aria-expanded="false" aria-controls="filters-row">Filters</button>
+          </div>
+          <div id="image-query" hidden>
+            <canvas id="region-example" width="64" height="42" hidden></canvas>
+            <img id="image-example" alt="" height="42" width="64" style="object-fit:contain;vertical-align:middle"/>
+            <button class="filters-toggle" id="remove-image">Remove image</button>
+            <small>Add words or a date to refine your search</small>
+          </div>
+          <div id="image-refinements" hidden></div>
+          <div class="filters-row" id="filters-row" hidden>
+            <label class="words-only"><input type="checkbox" id="words-only" /><span>Words only</span></label>
+            <div class="filter-chips" id="filter-chips">
+              <button class="chip active" data-filter="all" aria-pressed="true">All</button>
+              <button class="chip" data-filter="web" aria-pressed="false">Web</button>
+              <button class="chip" data-filter="code" aria-pressed="false">Code</button>
+              <button class="chip" data-filter="document" aria-pressed="false">Documents</button>
+              <button class="chip" data-filter="design" aria-pressed="false">Design</button>
+              <button class="chip" data-filter="meeting" aria-pressed="false">Meetings</button>
+            </div>
+            <select id="time-filter" aria-label="Period shown" class="time-select">
+              <option value="0" selected>Any time</option>
+              <option value="3600">Last hour</option>
+              <option value="86400">Last 24 hours</option>
+              <option value="604800">Last 7 days</option>
+              <option value="2592000">Last 30 days</option>
+            </select>
+          </div>
+          <!-- Search History Row -->
+          <div id="search-history-row" class="search-history-row" style="display:none">
+            <div class="search-history-chips" id="search-history-chips"></div>
+            <button class="btn-ghost-sm" id="btn-clear-history">Clear</button>
+          </div>
+        </div>
+
+        <div id="recall-context" class="recall-context" role="status" hidden></div>
+        <p id="search-live" class="sr-only" role="status"></p>
+
+        <div id="search-state-empty" class="state-container">
+          <div class="empty-state memory-home">
+            <p class="text-secondary" id="welcome-title">Connecting to your memory…</p>
+            <p class="text-muted text-small" id="welcome-description">Reseen will be ready in a moment.</p>
+            <details id="continue-work" class="resume-card" hidden>
+              <summary>Reopen my last pages and files</summary>
+              <section id="resume-card" aria-label="My last pages and files"></section>
+            </details>
+            <div id="onboarding" class="onboarding" role="group" aria-label="First steps" hidden></div>
+          </div>
+        </div>
+
+        <div id="search-state-loading" class="state-container" style="display:none">
+          <div class="loading-grid">
+            <div class="skeleton" style="height:76px;border-radius:12px;"></div>
+            <div class="skeleton" style="height:76px;border-radius:12px;"></div>
+            <div class="skeleton" style="height:76px;border-radius:12px;"></div>
+          </div>
+        </div>
+
+        <div id="search-state-results" class="state-container" style="display:none">
+          <section id="visual-strip" class="visual-strip" aria-label="Similar images" hidden></section>
+          <div class="results-meta" id="results-meta"></div>
+          <button type="button" class="btn btn-primary btn-sm" id="image-setup" hidden>Set up image search</button>
+          <div class="results-grid" id="results-grid" role="listbox" aria-label="Results"></div>
+        </div>
+
+        <div id="search-state-empty-results" class="state-container" style="display:none">
+          <div class="empty-state" style="width:100%">
+            <p class="text-secondary">Nothing found.</p>
+            <p class="text-muted text-small">Try fewer or different words, or remove the filters.</p>
+            <p class="text-secondary text-small" id="why-empty"></p>
+          </div>
+        </div>
+
+        <div id="search-state-failed" class="state-container" style="display:none">
+          <div class="empty-state">
+            <p class="text-secondary">The search failed.</p>
+            <p class="text-muted text-small">Your memories are safe. Restart Reseen, then search again.</p>
+            <button type="button" id="search-restart" class="btn btn-secondary">Restart Reseen</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Timeline View ──────────────────────────────────── -->
+      <div id="view-timeline" class="view">
+        <div class="film" id="film">
+          <div class="film-controls">
+            <div class="timeline-date-nav">
+              <button class="btn-icon" id="tl-prev" aria-label="Previous period">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none">
+                  <path d="M10 12L6 8l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <span id="tl-date-label">Today</span>
+              <button class="btn-icon" id="tl-next" aria-label="Next period">
+                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none">
+                  <path d="M6 12l4-4-4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="timeline-zoom" role="group" aria-label="Period shown">
+              <button class="chip" data-zoom="hour" aria-pressed="false">Hour</button>
+              <button class="chip active" data-zoom="day" aria-pressed="true">Day</button>
+              <button class="chip" data-zoom="week" aria-pressed="false">Week</button>
+            </div>
+          </div>
+
+          <div class="film-stage" id="film-stage">
+            <canvas id="film-canvas" aria-hidden="true"></canvas>
+            <img id="film-full" class="film-full" alt=""/>
+            <button class="btn btn-ghost btn-sm film-open" id="film-open" disabled>Open</button>
+            <p class="film-empty" id="film-empty" role="status"></p>
+          </div>
+
+          <div class="film-track" id="film-track" role="slider" tabindex="0" aria-label="Film of the day"
+               aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
+            <canvas id="film-map" aria-hidden="true"></canvas>
+            <div class="film-playhead" id="film-playhead"></div>
+          </div>
+          <div class="film-chapters" id="film-chapters" role="group" aria-label="Chapters"></div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ── Detail Panel ───────────────────────────────────── -->
+    <section id="detail-panel" class="detail-panel" role="dialog" aria-modal="true" aria-label="Capture"
+             tabindex="-1" style="display:none"></section>
+
+    <!-- ── Status Bar ─────────────────────────────────────── -->
+    <footer class="status-bar" id="status-bar">
+      <div class="status-left">
+        <div class="status-item">
+          <div class="status-dot" id="daemon-status-dot"></div>
+          <span id="status-capture-count">—</span>
+        </div>
+      </div>
+      <div class="status-right">
+        <span id="export-status" class="text-small" role="status"></span>
+        <div class="kbd-hint"><kbd class="kbd">Ctrl+K</kbd><span>Search</span></div>
+        <details id="exports">
+          <summary>Export</summary>
+          <div class="export-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="export-search">Copy the search results</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="export-pages">Copy pages as Markdown</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="export-csv">Save pages as CSV</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="export-day">Copy a summary of the day</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="open-save">Save my whole memory as an open file…</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="open-bring">Bring in an open file…</button>
+          </div>
+        </details>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ── Scripts (load order matters) ──────────────────────── -->
+  <script src="js/locales/fr.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/onboarding.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/resume.js"></script>
+  <script src="js/exports.js"></script>
+  <script src="js/saved-text.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

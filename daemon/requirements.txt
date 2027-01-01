@@ -1,0 +1,33 @@
+Pillow
+pytesseract
+winrt-runtime
+winrt-Windows.Foundation
+winrt-Windows.Foundation.Collections
+winrt-Windows.Globalization
+winrt-Windows.Graphics.Imaging
+winrt-Windows.Media.Ocr
+winrt-Windows.Storage.Streams
+onnxruntime
+tokenizers
+numpy
+pywin32
+pyperclip
+fastapi
+uvicorn
+pydantic
+sqlite-utils
+cryptography
+sqlcipher3
+psutil
+comtypes
+requests
+schedule
+mcp>=2,<3
+# moondream
+
+# Connectors
+pypdfium2
+python-docx
+openpyxl
+watchdog
+# soundfile

@@ -1,0 +1,37 @@
+# Local tools and dependencies
+.claude/
+.env
+.env.*
+.venv/
+**/__pycache__/
+*.py[cod]
+ui/node_modules/
+ui/assets/models/
+dist/
+build/
+tests/tmp*/
+
+# Windows profile, custom RESEEN_DATA directories and their contents
+.reseen/
+.omnimind/
+data/
+captures/
+config.json
+shield-stats.json
+connector-secrets.json
+*.db
+*.db-*
+*.db.*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.log
+
+# Local access, recovery and signing material
+*-token
+*-token.*
+memory.key*
+recovery-key*.txt
+*.pfx
+*.p12

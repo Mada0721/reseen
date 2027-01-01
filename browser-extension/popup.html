@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Reseen</title>
+  <style>
+    :root { color-scheme: light dark;
+            --page: #F6F7F9; --surface: #FFFFFF; --hover: #EBEEF4; --border: #CDD2DB; --border-soft: #E2E5EB;
+            --accent: #3F5FD9; --accent-hover: #3350C0; --on-accent: #FFFFFF; --text: #1A1D23; --secondary: #4B5260;
+            --success: #1F7A4D; --warning: #8A5A00; }
+    @media (prefers-color-scheme: dark) {
+      :root { --page: #17191E; --surface: #1E2127; --hover: #353B46; --border: #454C59; --border-soft: #323740;
+              --accent: #86A0FF; --accent-hover: #9DB2FF; --on-accent: #101114; --text: #F0F1F3; --secondary: #BDC2CC;
+              --success: #8BC7A6; --warning: #E0B278; }
+    }
+    * { box-sizing: border-box; }
+    body { width: 320px; margin: 0; padding: 16px; background: var(--page); color: var(--text);
+           font: 13px/1.45 "Segoe UI", system-ui, sans-serif; }
+    header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    h1 { display: flex; align-items: center; gap: 8px; font-size: 15px; margin: 0; font-weight: 600; }
+    h2 { font-size: 13px; margin: 0 0 8px; font-weight: 600; }
+    section { border-top: 1px solid var(--border-soft); padding-top: 14px; margin-top: 14px; }
+    .status { display: flex; align-items: center; gap: 6px; color: var(--secondary); font-size: 12px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--secondary); }
+    .dot.ok { background: var(--success); }
+    .dot.err { background: var(--warning); }
+    button, input, select { font: inherit; border-radius: 7px; min-height: 34px; }
+    button { width: 100%; padding: 6px 10px; background: var(--surface); border: 1px solid var(--border);
+             color: var(--text); cursor: pointer; }
+    button:hover { background: var(--hover); }
+    button.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+    button.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    button:disabled { opacity: .5; cursor: default; }
+    input, select { width: 100%; padding: 6px 9px; background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    label { display: block; margin-bottom: 5px; color: var(--secondary); font-size: 12px; }
+    .check { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--text); font-size: 13px; cursor: pointer; }
+    .check input { width: 16px; height: 16px; min-height: 0; margin: 0; accent-color: var(--accent); }
+    .hint { margin: 7px 0 0; color: var(--secondary); font-size: 12px; }
+    .note { min-height: 18px; margin: 8px 0 0; font-size: 12px; color: var(--accent); }
+    .row { display: flex; gap: 8px; margin-top: 10px; }
+    ul { list-style: none; padding: 0; margin: 10px 0 0; max-height: 130px; overflow-y: auto; }
+    li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 3px 0; }
+    li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    li button { width: auto; min-height: 26px; padding: 2px 8px; font-size: 12px; }
+    .excluded { color: var(--warning); }
+    #tiles { max-height: 200px; overflow-y: auto; margin-top: 8px; }
+    #tiles figure { margin: 0 0 10px; }
+    #tiles img { display: block; width: 100%; max-height: 130px; object-fit: contain; }
+    #tiles figcaption { margin: 5px 0; overflow-wrap: anywhere; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><img src="icon48.png" width="24" height="24" alt=""/>Reseen</h1>
+    <div class="status"><span class="dot" id="dot"></span><span id="status-text">Checking…</span></div>
+  </header>
+
+  <div id="pairing" hidden>
+    <label for="api-token">Pairing key (Reseen Settings, Browser and folders)</label>
+    <input id="api-token" type="password" autocomplete="off"/>
+    <div class="row"><button class="primary" id="btn-pair">Pair the extension</button></div>
+  </div>
+
+  <div id="paired" hidden>
+    <button class="primary" id="btn-ingest">Save this page</button>
+  </div>
+  <p class="hint" id="refusal" hidden></p>
+  <p class="note" id="note" role="status"></p>
+  <section id="test-feed" hidden>
+    <button id="btn-test-feed">Check visible links and images</button>
+    <p class="hint" id="feed-result" role="status">One local check. Nothing will be saved.</p>
+    <div id="preview-tools" hidden>
+      <p class="hint">Preview uses a temporary image of this tab. Only selected cards can be saved.</p>
+      <div class="row"><button id="btn-preview">Preview visible cards</button></div>
+      <div id="tiles"></div>
+    </div>
+  </section>
+
+  <section id="automatic" hidden>
+    <h2>Automatic saving</h2>
+    <label for="mode">Pages to remember</label>
+    <select id="mode">
+      <option value="off">None, only when I click</option>
+      <option value="allow">Only the sites I allow</option>
+      <option value="all">Every site, except exclusions</option>
+    </select>
+    <p class="hint" id="mode-hint"></p>
+    <div class="row" id="site-actions">
+      <button id="btn-allow">Allow</button>
+      <button id="btn-block">Exclude</button>
+    </div>
+    <ul id="sites" aria-label="Allowed and excluded sites"></ul>
+    <label class="check"><input type="checkbox" id="glimpses" aria-describedby="glimpses-hint"/>
+      Remember each item of a list with its own link</label>
+    <p class="hint" id="glimpses-hint">Articles, products, videos, posts and results visible in the active tab on allowed sites, even without clicking. Never in messages, mail, accounts, orders or forms.</p>
+    <div id="all-items" hidden>
+      <p class="hint">Today this covers YouTube and X only, as you accepted.</p>
+      <div class="row"><button id="btn-all-items">Extend to all my allowed sites</button></div>
+    </div>
+    <label class="check"><input type="checkbox" id="feed-pictures" aria-describedby="pictures-hint"/>
+      Include the visible picture of each item</label>
+    <p class="hint" id="pictures-hint">Keeps a small copy of each picture fully in view. It is read again without your cookies, from the browser’s own copy or from its image server. This never takes an image of the tab. Also turn on “Keep the pictures of social feeds” in Reseen Settings, Browser and folders.</p>
+  </section>
+
+  <script src="i18n.js"></script>
+  <script src="capture-policy.js"></script>
+  <script src="regions.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

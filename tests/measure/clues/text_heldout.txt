@@ -1,0 +1,50 @@
+# Frozen on 31 December 2026, before any tuning. Do not change; write another file for new examples.
+# language|site|title|saved text|words remembered|a wrong word|same meaning, other words|the other language
+en|reddit|Neighbour's bamboo is coming through my patio|Rhizomes travelled four metres under the fence. A root barrier has to go sixty centimetres deep|bamboo rhizomes patio|ivy|invasive plant from next door damaging the terrace|le bambou du voisin envahit ma terrasse
+en|youtube|Restoring a rusty 1950s typewriter|Penetrating oil, a brass brush and new ribbon spools. The carriage return bell finally rings|typewriter rusty ribbon bell|gramophone|bringing an old writing machine back to life|restauration d'une vieille machine à écrire
+en|wikipedia|Great Emu War|Military operation in Western Australia in 1932 to reduce the number of large flightless birds destroying wheat crops|emu australia wheat|kangaroo|soldiers sent against big birds|la guerre contre les émeus en australie
+en|x|Dr Selin Aksoy on sleep and memory|Slow wave sleep replays the day. Students who napped for ninety minutes recalled twenty percent more word pairs|slow wave napped recalled|coffee|a rest in the afternoon helps you learn|la sieste améliore la mémoire
+en|github|pebblecast, offline weather radio decoder|Turns a cheap USB receiver into a satellite image viewer. Doppler correction and map overlay included|pebblecast satellite doppler|bluetooth|receive pictures from space at home|décoder les images des satellites météo
+en|news|Ferry crews begin a week of strikes in the Aegean|Islands face shortages of fuel and fresh produce as unions demand safer staffing on overnight routes|ferry strikes islands unions|airport|boats not running because workers are protesting|grève des ferries en grèce
+en|docs|Onboarding checklist for volunteers|Collect emergency contact, issue a yellow badge, tour of the greenhouse, shadow a shift before working alone|volunteers badge greenhouse|payroll|what new helpers must do on the first day|liste d'accueil des bénévoles
+en|shop|Folding cargo trailer for bicycles|Carries 45 kilograms, packs flat in under a minute, quick release axle, reflective orange flag|cargo trailer axle orange|scooter|something to tow groceries behind my bike|remorque pliante pour vélo
+en|mail|Your library hold is ready for pickup|The Left Hand of Darkness is waiting at the Maple Street branch until Friday, bring your card|library hold maple|cinema|reserved novel can be collected|livre réservé disponible à la bibliothèque
+en|youtube|How glassblowers make a perfect sphere|Gather, marver, blow and reheat in the glory hole. The secret is constant rotation of the pipe|glassblowers marver rotation|pottery|craftsman shaping molten material into a ball|souffleur de verre qui fait une boule
+en|news|Village turns abandoned quarry into a swimming lake|Reed beds filter the water without chlorine. Entry is free for residents under sixteen|quarry swimming reed|stadium|natural pool created in a former mine|une carrière transformée en lac de baignade
+en|docs|Notes on the wedding seating plan|Keep the drummers away from grandma. Table six is vegetarian, two high chairs near the exit|seating drummers vegetarian|funeral|where guests sit at the marriage party|plan de table du mariage
+en|reddit|Is it normal for a violin peg to slip in winter|Dry air shrinks the wood. Peg compound or a humidifier in the case usually solves it|violin peg humidifier|trumpet|string instrument losing its tuning when it is cold|cheville de violon qui glisse en hiver
+en|wikipedia|Tardigrade|Eight legged micro animals able to survive vacuum, radiation and freezing by entering a dried state called a tun|tardigrade vacuum radiation|spider|tiny creature that resists everything|animal microscopique qui résiste à tout
+fr|youtube|Fabriquer un nichoir pour mésanges|Planches de mélèze de 18 mm, trou d'envol de 28 mm, orientation sud est, aucune peinture à l'intérieur|nichoir mésanges mélèze|hérisson|petite maison en bois pour les oiseaux du jardin|building a nest box for small birds
+fr|reddit|Mon propriétaire refuse de rendre la caution|État des lieux signé sans réserve, mise en demeure envoyée en recommandé, le délai de deux mois est dépassé|propriétaire caution recommandé|assurance|récupérer mon dépôt après un déménagement|landlord will not return my deposit
+fr|wikipedia|Canal de Briare|Relie la Loire à la Seine depuis 1642, première liaison à bief de partage construite en Europe, pont canal d'Eiffel|briare loire seine|rhône|voie d'eau artificielle entre deux fleuves|old waterway joining the loire and the seine
+fr|x|Bastien Roumier sur les frelons asiatiques|Les pièges de printemps capturent surtout des abeilles et des papillons, mieux vaut signaler les nids au printemps|frelons pièges nids|moustiques|insectes envahissants et ce qu'il ne faut pas faire|asian hornet traps catch the wrong insects
+fr|github|carillon, un réveil qui suit le soleil|Calcule l'aube selon la latitude, augmente la lumière pendant trente minutes, fonctionne sur une carte à dix euros|carillon aube latitude|minuteur|se lever doucement avec une lumière progressive|sunrise alarm clock project
+fr|news|Un village coupe l'éclairage public à 23 heures|Économie de 41 pour cent sur la facture, les astronomes amateurs applaudissent, certains commerçants s'inquiètent|éclairage facture astronomes|chauffage|les rues dans le noir pour dépenser moins|village turns off street lights at night
+fr|docs|Budget du voyage au Portugal|Location de van 640 euros, camping à Sagres, pastéis illimités, garder 200 euros pour les péages|voyage van sagres péages|italie|combien vont coûter nos vacances|holiday budget for portugal
+fr|shop|Moulin à poivre en hêtre|Mécanisme en céramique, hauteur 21 cm, six réglages de mouture, teinte prune, garanti dix ans|moulin poivre céramique prune|grille pain|ustensile pour assaisonner les plats|wooden pepper grinder
+fr|mail|Votre colis est retenu en douane|Fournir la facture de l'accordéon et régler 38 euros de frais avant le 9, sinon retour à l'expéditeur|colis douane accordéon|passeport|paquet bloqué à la frontière|parcel held by customs
+fr|youtube|Comprendre les marées en cinq minutes|La Lune tire l'océan, la Terre tourne dessous, et la forme de la baie fait le reste. Coefficient 118 à Granville|marées lune granville|volcans|pourquoi la mer monte et descend|why the sea rises and falls
+fr|news|La dernière fonderie de cloches de Savoie recrute|Les apprentis apprennent le moulage en terre et l'accordage au diapason, commandes jusqu'au Japon|fonderie cloches apprentis|horloges|un atelier qui fabrique de quoi sonner aux églises|bell foundry hiring apprentices
+fr|docs|Règles du jeu inventé par Lou|On pioche deux cartes, le dragon annule le pont, celui qui rit perd un tour|règles pioche dragon|échecs|comment jouer à ce que l'enfant a imaginé|rules of a card game made by a child
+fr|reddit|Des taches noires sur mes feuilles de rosier|Marsonia. Ramasser les feuilles au sol, bouillie bordelaise en mars, arroser au pied le matin|rosier taches bouillie|tulipes|maladie des fleurs du jardin|black spots on rose leaves
+fr|wikipedia|Pascaline|Machine à calculer mécanique inventée par Blaise Pascal en 1642 pour aider son père chargé des impôts à Rouen|pascaline rouen impôts|télégraphe|ancêtre de la calculette|first mechanical calculator invented in france
+absent|en|how to repair a leaking dishwasher
+absent|en|northern lights forecast tonight
+absent|en|learn to juggle three balls
+absent|en|history of the silk road
+absent|en|vaccination schedule for puppies
+absent|en|css grid cheat sheet
+absent|en|marathon training plan for beginners
+absent|en|concert tickets in dublin
+absent|en|how whales communicate
+absent|en|second hand electric guitar
+absent|fr|comment affûter un couteau japonais
+absent|fr|prix d'une pompe à chaleur
+absent|fr|exercices pour le mal de dos
+absent|fr|carte des sentiers du vercors
+absent|fr|histoire de la bastille
+absent|fr|aquarium d'eau douce pour débuter
+absent|fr|apprendre la langue des signes
+absent|fr|calcul de la retraite des fonctionnaires
+absent|fr|festival de bande dessinée
+absent|fr|changer la batterie d'un téléphone

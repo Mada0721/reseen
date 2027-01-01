@@ -1,0 +1,54 @@
+/* Restrained Reseen direction: precise surfaces, content first. */
+.app-wrapper { background: var(--bg-base); }
+.overlay-header { height: 44px; padding: 0 var(--window-buttons) 0 16px; background: var(--bg-surface); }
+.logo-mark { width: 22px; height: 22px; background: none; border: 0; }
+.logo-text { font-size: 14px; letter-spacing: -.4px; }
+.header-center { background: transparent; border: 0; gap: 4px; }
+.tab-btn { padding: 5px 10px; border-radius: 7px; }
+.tab-btn.active { background: var(--accent-subtle); color: var(--accent-light); }
+.search-container { padding: 10px 16px; }
+/* The box stays at reading distance on a large screen; the results take the whole width. */
+.search-container > * { max-width: 960px; margin-inline: auto; }
+.search-bar-wrapper { min-height: 38px; border-radius: var(--radius-md); background: var(--bg-field); border-color: var(--border-strong); }
+.search-bar-wrapper:focus-within { background: var(--bg-field); box-shadow: 0 0 0 3px var(--accent-subtle); }
+.search-input::placeholder { color: var(--text-muted); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--text-on-accent); font-weight: 600; }
+.btn-primary:hover { background: var(--accent-mid); }
+.memory-home { width: 100%; box-sizing: border-box; gap: 8px; padding: 20px 24px; }
+.memory-home { height: auto; min-height: 100%; }
+.memory-home #welcome-title { color: var(--text-primary); font-size: 16px; font-weight: 600; }
+.memory-home #welcome-description { max-width: 430px; line-height: 1.55; color: var(--text-secondary); }
+.privacy-dot.active { background: var(--success); }
+.privacy-dot.paused { background: var(--warning); }
+
+/* First minute */
+.is-onboarding :is(#welcome-title, #welcome-description, #continue-work) { display: none; }
+.onboarding { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; max-width: 460px; margin-top: 22px; }
+.is-onboarding .onboarding { margin-top: 0; }
+.onboarding h1 { margin: 0; color: var(--text-primary); font-size: 20px; font-weight: 600; line-height: 1.3; }
+.onboarding strong { color: var(--text-primary); font-size: 13px; font-weight: 600; }
+.onboarding p { margin: 0; color: var(--text-secondary); font-size: 14px; line-height: 1.55; }
+.onboarding strong + p { font-size: 13px; }
+.onboarding .btn-primary { min-height: 42px; margin-top: 6px; padding: 0 24px; font-size: 14px; }
+.onboarding .onboarding-alert { color: var(--danger); }
+.onboarding-capture { display: flex; flex-direction: column; width: 320px; max-width: 100%; padding: 0; overflow: hidden;
+  border: 1px solid var(--border-strong); border-radius: var(--radius-lg); background: var(--bg-surface);
+  color: var(--text-secondary); font: inherit; font-size: 12px; cursor: pointer; }
+.onboarding-capture:hover { border-color: var(--accent); }
+.onboarding-capture img { width: 100%; height: 170px; object-fit: cover; object-position: top; }
+.onboarding-capture span { padding: 8px 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* The last task is revealed only on request. */
+#continue-work { width: min(100%, 640px); margin-top: 12px; padding: 0; text-align: left; }
+#continue-work > summary { padding: 10px 14px; font-size: 13px; cursor: pointer; color: var(--text-accent); font-weight: 600; }
+#continue-work > summary:hover { background: var(--bg-hover); }
+#resume-card { padding: 0 16px 16px; overflow-wrap: anywhere; }
+.resume-sources .btn { max-width: 100%; white-space: normal; text-align: left; }
+
+#exports { position: relative; font-size: 12px; }
+#exports summary { cursor: pointer; color: var(--text-secondary); }
+#exports[open] summary, #exports summary:hover { color: var(--text-primary); }
+.export-actions { position: absolute; right: 0; bottom: calc(100% + 8px); display: grid; padding: 6px;
+  min-width: max-content; border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg); background: var(--bg-surface); z-index: 20; }
+.export-actions .btn { justify-content: flex-start; }

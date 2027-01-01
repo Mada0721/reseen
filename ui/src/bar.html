@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'"/>
+  <title>Reseen</title>
+  <link rel="stylesheet" href="css/design-system.css"/>
+  <link rel="stylesheet" href="css/bar.css"/>
+</head>
+<body>
+<main class="bar" id="bar">
+  <header>
+    <h1>Share with an agent</h1>
+    <button class="bar-btn" type="button" id="bar-close" aria-keyshortcuts="Escape">Close (Esc)</button>
+  </header>
+  <div class="bar-message" id="bar-message" hidden></div>
+  <section class="bar-capsule" id="bar-capsule" aria-label="Share with an agent" hidden></section>
+  <div class="sr-only" id="bar-status" role="status" aria-live="polite"></div>
+</main>
+<script src="js/locales/fr.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/bar.js"></script>
+</body>
+</html>

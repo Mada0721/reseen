@@ -1,0 +1,46 @@
+name: Windows service, desktop and browser tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  javascript:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+      - name: Run desktop and extension tests
+        run: node --test ui/tests/*.test.js browser-extension/tests/*.test.js
+
+  service:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned service dependencies
+        run: python -m pip install -r daemon/requirements.lock.txt
+      - name: Check dependencies
+        run: python -m pip check
+      - name: Prepare offline text search
+        run: python daemon/download_embedding_model.py
+      - name: Verify retrieval and privacy
+        run: python -m unittest discover -s tests -v
+      - name: Start the isolated local service
+        run: python tests/smoke_runtime.py
