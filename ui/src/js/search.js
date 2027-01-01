@@ -317,12 +317,12 @@ const Search = (() => {
 
   function renderCard(capture, query, index) {
     const { tags, text, label, site } = captureEvidence(capture);
-    const hasImage  = capture.has_image || capture.image_path || capture.thumbnail_path;
+    const hasImage  = capture.has_image || capture.image_path || capture.thumbnail_path || capture.picture_id;
     const excerpt   = capture.passage ? '' : excerptAround(text, query);
 
     // Both screen captures and authorized browser artwork use the local preview endpoint.
     const thumbnailHtml = hasImage
-      ? `<img src="${API.getCaptureThumbnailUrl(capture.id)}"
+      ? `<img src="${API.getCaptureThumbnailUrl(Number(capture.picture_id) || capture.id)}"
               loading="lazy" data-loaded="false" alt=""
               data-missing="next" />
          <div class="result-thumbnail-placeholder" style="display:none">${sourceIcon(capture.source)}</div>`

@@ -9,6 +9,7 @@ from fastapi import APIRouter, HTTPException
 from fastapi.responses import Response
 
 from db import db
+from lent_picture import lend
 from vault import read_picture
 
 router = APIRouter()
@@ -43,7 +44,7 @@ def get_capture(capture_id: int):
     capture = _visible(capture_id)
     if not capture:
         raise HTTPException(status_code=404, detail="Capture not found")
-    return _safe(capture)
+    return lend([_safe(capture)])[0]
 
 
 @router.get("/{capture_id}/original")

@@ -138,6 +138,36 @@ test('a picture that was not on screen is never asked for', async () => {
   }
 });
 
+// YouTube lays its player over the card under the mouse 0.1 s after it arrives; the picture stays in place below.
+const preview = { closest: selector => (selector === 'ytd-video-preview' ? preview : null) };
+
+test('the preview YouTube plays under the mouse does not cost the picture seen just before', async () => {
+  const page = await card();
+  await page.sample();
+  page.document.elementFromPoint = (x, y) => y < 70 ? page.node : preview;
+  for (let i = 0; i < 5; i++) await page.sample();
+  assert.equal(page.worker.sent.length, 1);
+  assert.equal(page.worker.sent[0].feed_picture.item_key, 'youtube:12345678901');
+  assert.equal(page.requests.length, 1);
+});
+
+test('a picture never seen uncovered, replaced below the preview or covered by anything else is not kept', async () => {
+  for (const [first, modify] of [
+    [0, () => {}],
+    [1, p => { p.image.currentSrc = 'https://i.ytimg.com/vi/12345678901/other.jpg'; }],
+    [1, p => { p.document.elementFromPoint = (x, y) => y < 70 ? p.node : { closest: () => null }; }],
+  ]) {
+    const page = await card();
+    for (let i = 0; i < first; i++) await page.sample();
+    page.document.elementFromPoint = (x, y) => y < 70 ? page.node : preview;
+    modify(page);
+    for (let i = 0; i < 6; i++) await page.sample();
+    assert.equal(page.worker.sent.length, 1);
+    assert.equal(page.worker.sent[0].feed_picture, undefined);
+    assert.equal(page.requests.length, 0);
+  }
+});
+
 test('the badge of the card may cover an edge, never the middle or most of the picture', async () => {
   for (const [covered, kept] of [[(x, y) => y > 240, true], [(x, y) => y > 240 || (x < 60 && y < 110), true],
     [(x, y) => y > 240 || y < 110, false], [(x, y) => x > 150 && x < 190 && y > 150 && y < 190, false],

@@ -132,14 +132,16 @@ const Detail = (() => {
     } else if (!picture && capture.source === 'screen') missing.push(t('The picture is no longer kept.'));
     else if (picture && !capture.image_path) missing.push(t('The full picture is no longer kept.'));
     const unread = unreadLine(capture);
-    if (!missing.length) return unread;
+    if (!missing.length) return capture.picture_id && !pictureFailed ? t('The picture is your screen around that moment.') : unread;
     const kept = [picture, text ? t('the text') : ''].filter(Boolean).join(' + ');
     return [...missing, kept ? t('Saved here: {what}.', { what: kept }) : '', unread].filter(Boolean).join(' ');
   }
 
   function renderDetail(capture, request, area, actions, match) {
     const panel = document.getElementById('detail-panel');
-    const hasImage = capture.image_path || capture.thumbnail_path;
+    // A text read in the browser may show the picture of the screen at that moment.
+    const pictureId = Number(capture.picture_id) || capture.id;
+    const hasImage = capture.image_path || capture.thumbnail_path || capture.picture_id;
     const fullTime = I18n.dateTime(capture.timestamp, {
       weekday: 'long', month: 'long', day: 'numeric',
       hour: '2-digit', minute: '2-digit', second: '2-digit'
@@ -207,7 +209,7 @@ const Detail = (() => {
           <div id="region-stage"><div id="region-frame">
           <img id="detail-image"
                class="detail-image" draggable="false"
-               src="${API.getCaptureImageUrl(capture.id)}"
+               src="${API.getCaptureImageUrl(pictureId)}"
                alt="${escapeHtml(t('Picture of {title}', { title: capture.window_title || I18n.app(capture.app_name) }))}"
           />
           <div id="area-hint" hidden></div>
@@ -250,7 +252,7 @@ const Detail = (() => {
     const showKept = () => say('detail-kept', keptLine(capture, evidence, pictureFailed, file));
     showKept();
     if (hasImage) {
-      bindRegion(panel, capture.id, capture.timestamp, request, area);
+      bindRegion(panel, pictureId, capture.timestamp, request, area);
       document.getElementById('detail-image').addEventListener('error', () => {
         if (request !== generation) return;
         pictureFailed = true;

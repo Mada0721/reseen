@@ -34,6 +34,10 @@
       .find(node => getComputedStyle(node).backgroundImage === `url("${img.currentSrc}")`) || null;
   }
 
+  // Under the mouse, YouTube plays its preview over the picture of the card, which stays in place below.
+  // The picture may still be kept when it was first seen whole with nothing over it.
+  const uncovered = new WeakMap();
+
   // Only an already loaded picture, entirely in view and belonging to this exact link.
   // before: the look of the last sample. A picture still moving is not searched for what covers it.
   function artwork(node, url, before) {
@@ -60,11 +64,14 @@
       candidates.push(img);
     }
     if (candidates.length !== 1 || (post && images.length !== 1)) return null;
-    return displayed(candidates[0], hit => hit?.closest?.(cards) === card);
+    const art = displayed(candidates[0], hit => hit?.closest?.(cards) === card, undefined,
+      !post && uncovered.get(candidates[0]) === candidates[0].currentSrc ? 'ytd-video-preview' : '');
+    if (art) uncovered.set(art.img, art.src);
+    return art;
   }
 
-  /** The place and look of a picture entirely on screen, or null. */
-  function displayed(img, inCard, before) {
+  /** The place and look of a picture entirely on screen, or null. over: what may play on top of it. */
+  function displayed(img, inCard, before, over = '') {
     if (!img.isConnected || !img.complete || !img.currentSrc || img.naturalWidth < 64 || img.naturalHeight < 36) return null;
     const shown = surface(img);
     if (!shown) return null;
@@ -86,7 +93,7 @@
     for (const x of [0.1, 0.5, 0.9]) for (const y of [0.1, 0.5, 0.9]) {
       const hit = document.elementFromPoint(left + x * width, top + y * height);
       // Many cards lay their link, with nothing in it, over the picture.
-      if (hit === shown || (!kind && hit?.tagName === 'A' && (hit.contains(shown) || !hit.matches(':has(img, svg, video)')) && inCard(hit))) clear++;
+      if (hit === shown || (over && hit?.closest?.(over)) || (!kind && hit?.tagName === 'A' && (hit.contains(shown) || !hit.matches(':has(img, svg, video)')) && inCard(hit))) clear++;
       else if ((x === 0.5 && y === 0.5) || !inCard(hit)) return null;
     }
     // "New" in one corner and the row of the duration leave five points out of nine.

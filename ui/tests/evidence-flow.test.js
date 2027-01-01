@@ -187,6 +187,19 @@ test('the passage is marked in the saved text as nodes, whatever it contains', (
   assert.equal(Results.markedText('plain', {}).length, 1);
 });
 
+test('a text without a picture shows the one lent by the screen, in the list and once open, and says so', async () => {
+  const web = { source: 'browser', url: 'https://a.example/recipes', picture_id: 40 };
+  const ui = start({ results: [row(1, web), row(2, { ...web, picture_id: null })], captures: { 1: row(1, web) } });
+  await ui.Results.runSearch('motor');
+  assert.match(ui.grid(), /src="local\/40"/);
+  assert.doesNotMatch(ui.grid(), /local\/[12]"/);
+  await ui.detail(1);
+  assert.match(ui.node('detail-panel').innerHTML, /src="local\/40"/);
+  assert.equal(ui.node('detail-kept').textContent, 'The picture is your screen around that moment.');
+  ui.node('detail-image').dispatch('error');
+  assert.equal(ui.node('detail-kept').textContent, 'The picture cannot be shown. Saved here: the text.');
+});
+
 test('what is missing and what is kept are said, and nothing is said when all is here', async () => {
   const web = { source: 'browser', url: 'https://x.com/alex/status/456', tags: ['post'], source_metadata: { exposure: 'post', item_key: 'x:789' } };
   const ui = start({ captures: { 1: row(1, web), 2: row(2, { image_path: '', thumbnail_path: 't', url: 'https://a.example/' }),

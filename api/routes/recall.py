@@ -2,7 +2,7 @@
 import os
 import sys
 import time
-from typing import List
+from typing import List, Optional
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "daemon"))
 
@@ -10,6 +10,7 @@ from fastapi import APIRouter, HTTPException
 
 import find
 import recall
+from lent_picture import lend
 from api.models import RecallRequest, RecallResponse, RecallResult, SearchRequest, SeenRequest, SeenResponse
 from api.routes.search import FoundCapture, search as search_words
 
@@ -17,7 +18,7 @@ router = APIRouter()
 
 
 class RecalledCapture(RecallResult, FoundCapture):
-    pass
+    picture_id: Optional[int] = None  # The capture whose picture stands for a text that has none.
 
 
 class RecalledResponse(RecallResponse):
@@ -42,6 +43,7 @@ def recall_search(req: RecallRequest):
             query=words or req.query, limit=req.limit, start_ts=req.start_ts, end_ts=req.end_ts))
         answer["results"] = [result.model_dump() for result in found.results]
         answer["close_words"], weak = found.close_words, found.weak
+    lend(answer["results"])
     return RecalledResponse(**answer, weak=weak, query=req.query, fallback=fallback, total=len(answer["results"]),
                           elapsed_ms=round((time.perf_counter() - t0) * 1000, 2))
 
