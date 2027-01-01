@@ -176,7 +176,7 @@ $env:RESEEN_TEST_CHROMIUM = "1"
 
 ### Public pages in Chrome
 
-On Windows 11 with the unpacked 1.4.0 extension in an existing Chrome profile, we checked the public [NASA Artemis results](https://www.youtube.com/results?search_query=NASA+Artemis) and [NASA profile](https://x.com/NASA). The desktop was closed, the extension unpaired and automatic collection off. We used the popup to check links and image access, then manually requested a temporary preview. No card was saved to Reseen. These numbers describe individual positions in dynamic pages. Rows may overlap.
+With the unpacked 1.4.0 extension in an existing Chrome profile, we checked the public [NASA Artemis results](https://www.youtube.com/results?search_query=NASA+Artemis) and [NASA profile](https://x.com/NASA). The desktop was closed, the extension unpaired and automatic collection off. We used the popup to check links and image access, then manually requested a temporary preview. No card was saved to Reseen. These numbers describe individual positions in dynamic pages. Rows may overlap.
 
 | Page and position | Detected links | Readable directly | Explicit browser readback errors | Manual previews |
 | --- | ---: | ---: | ---: | ---: |
@@ -313,7 +313,7 @@ On declared reference hardware, measure warm p95 latency from submitting a query
 
 The [Windows Sandbox configuration](../tests/clean_install/run.ps1) disables external networking. Its [test script](../tests/clean_install/inside.ps1) installs the packaged app, checks local search readiness, captures synthetic text, searches a local HTML page in Edge when available, exercises approved local clients and uninstalls. This demonstrates operation without an external connection for those tasks. A disabled network cannot establish whether a process attempted an outbound connection.
 
-**Desktop 1.0.1 smoke test.** All 19 checks passed on Windows 11 Enterprise in Windows Sandbox with networking and clipboard redirection disabled. Installation took 31 seconds, first service response 21 seconds and the full run 189 seconds. The test reinstalled over the running app, added an OCR reader from local files, found text from a window and a local Edge page, checked agent approval and access, then verified that uninstall kept the memory. The Edge check used screen OCR. It did not load the extension or test a live feed.
+**Desktop 1.0.1 smoke test.** All 19 checks passed in Windows Sandbox with networking and clipboard redirection disabled. Installation took 31 seconds, first service response 21 seconds and the full run 189 seconds. The test reinstalled over the running app, added an OCR reader from local files, found text from a window and a local Edge page, checked agent approval and access, then verified that uninstall kept the memory. The Edge check used screen OCR. It did not load the extension or test a live feed.
 
 **Desktop 1.1.0 smoke test.** All 20 checks passed in the same offline Windows Sandbox setup. Installation took 40 seconds, first service response 17 seconds and the full run 209 seconds. The extra check verifies that feed image retention is off by default. This is a reinstall over an open copy of the same version. Migration from older profiles remains unverified.
 

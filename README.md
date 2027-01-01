@@ -89,7 +89,7 @@ An AI that runs online sends what it reads to its provider, and ending its acces
 - Searching by meaning, without any word of the page, works in English and poorly in French. Searching by words works in both.
 - Some sites give the extension nothing: pages behind a consent wall, or with a password field.
 - Light use costs about 4% of the processor on the computer where it was measured. Battery life has not been measured.
-- Tested on few computers, all with Windows 11: Windows 10 was not tried. The installer is not signed, and Windows blocks it where Smart App Control is on.
+- Tested on few computers. The installer is not signed, and Windows blocks it where Smart App Control is on.
 
 [All the measurements, including the bad ones](docs/measurements.md).
 
